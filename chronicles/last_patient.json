@@ -31,7 +31,28 @@
         "The chapter should establish that the recoveries are real, but something about the patients' condition is not normal."
       ],
       "imagePrompt": "A modern New York City hospital room at night. A patient sits upright in bed despite having suffered severe injuries, looking confused and frightened. Medical monitors show unusual readings while a nurse watches from the doorway. A quiet, unsettling medical thriller atmosphere, realistic cinematic comic-book concept art, no text.",
-      "notYet": "Do not stage the paper trail, Kyle Dunn, the shredded notes, ORACLE, Blackwell or Stone, the synchronized episode, the hidden facility, Dr. Nathaniel Mercer in person, or any treatment chamber. The hero only observes the recoveries, the shared dream and Marcus Webb's distress."
+      "notYet": "Do not stage the paper trail, Kyle Dunn, the shredded notes, ORACLE, Blackwell or Stone, the synchronized episode, the hidden facility, Dr. Nathaniel Mercer in person, or any treatment chamber. The hero only observes the recoveries, the shared dream and Marcus Webb's distress.",
+      "clues": [
+        {
+          "id": "lp1_recoveries",
+          "title": "Several patients have made impossible recoveries from devastating injuries.",
+          "text": "The hero learns of the recoveries (walking again, healed organs, faded burns, a patient awake and speaking weeks early) through news, staff, patients or direct observation.",
+          "crossHint": "Renata Cole has seen the recoveries up close; suggest speaking with her or the patients."
+        },
+        {
+          "id": "lp1_dream",
+          "title": "The patients share a recurring dream: a white room, a low mechanical hum, the sense of being watched.",
+          "text": "The hero hears patients describe the same dream: a bright white room, a mechanical hum and the feeling someone is watching; some hear a voice.",
+          "crossHint": "ask the patients what they remember from their time unconscious."
+        },
+        {
+          "id": "lp1_marcus",
+          "title": "Marcus Webb, the last patient enrolled, says something is still inside him.",
+          "text": "Marcus Webb, admitted four days ago, is distressed about the dream and insists something is still inside him. The hero learns he is the last one enrolled (from Renata or the ward board).",
+          "crossHint": "Marcus Webb is the newest patient; suggest talking to him."
+        }
+      ],
+      "guide": "Renata Cole"
     },
     {
       "id": "shared_dreams",
@@ -62,7 +83,28 @@
         "The chapter ends with the discovery of an unusual set of treatment records that do not appear in the hospital's normal medical documentation."
       ],
       "imagePrompt": "Several hospital patients in separate beds appear to be experiencing the same unsettling dream. Their eyes are closed, but faint reflections of the same sterile white room appear in the glass and medical equipment around them. Surreal psychological medical thriller, realistic comic-book illustration, no text.",
-      "notYet": "Stay on the patients' experiences and bodies. Do not search hospital records, meet Kyle Dunn, bring in ORACLE or the consultants, or stage the synchronized episode or the hidden facility. Mercer is not confronted."
+      "notYet": "Stay on the patients' experiences and bodies. Do not search hospital records, meet Kyle Dunn, bring in ORACLE or the consultants, or stage the synchronized episode or the hidden facility. Mercer is not confronted.",
+      "clues": [
+        {
+          "id": "lp2_match",
+          "title": "The patients' accounts match too closely to be coincidence, though they never met.",
+          "text": "Interviews show near-identical descriptions from patients admitted on different days with different teams who do not know each other; one may recognize another's voice.",
+          "crossHint": "compare what each patient says; suggest interviewing a few of them separately."
+        },
+        {
+          "id": "lp2_changes",
+          "title": "The patients show subtle physical changes.",
+          "text": "The hero sees or hears of unusual body temperatures, healing patterns or reflexes. Marcus's changes are the least advanced.",
+          "crossHint": "staff see the changes in the numbers; suggest asking the nurses or doctors what they have measured."
+        },
+        {
+          "id": "lp2_program",
+          "title": "All the affected patients were assigned to one treatment program soon after admission.",
+          "text": "The hero learns every affected patient entered the same particular treatment program, with some of its records outside normal documentation. Stay on the patients and staff; the paper trail is the next chapter.",
+          "crossHint": "what do the patients have in common beyond the dream; suggest asking staff how they were assigned."
+        }
+      ],
+      "guide": "Renata Cole"
     },
     {
       "id": "the_missing_records",
@@ -92,7 +134,34 @@
         "The chapter ends with the hero identifying Dr. Nathaniel Mercer as the physician overseeing the experimental program and learning that Mercer has restricted access to a separate research area."
       ],
       "imagePrompt": "A dim hospital records room filled with filing cabinets and computer terminals. A desk holds medical charts with sections blacked out and handwritten annotations. A single monitor displays an unusual patient treatment schedule. Dark investigative medical thriller aesthetic, cinematic realistic comic-book art, no readable text.",
-      "notYet": "The records trail and Kyle Dunn belong here. Do not bring in ORACLE, Victor Cross, Blackwell or Stone yet, and do not stage the synchronized episode, the hidden facility or a confrontation with Mercer. Kyle is not killed or seriously harmed."
+      "notYet": "The records trail and Kyle Dunn belong here. Do not bring in ORACLE, Victor Cross, Blackwell or Stone yet, and do not stage the synchronized episode, the hidden facility or a confrontation with Mercer. Kyle is not killed or seriously harmed.",
+      "clues": [
+        {
+          "id": "lp3_gaps",
+          "title": "The official records have deliberate gaps: handwritten notes, amended entries and altered schedules.",
+          "text": "The hero finds missing documentation, handwritten notes, amended medication entries and altered treatment schedules, by questioning staff, examining records or following physical evidence.",
+          "crossHint": "the electronic records and the handwritten notes disagree; suggest comparing them."
+        },
+        {
+          "id": "lp3_kyle",
+          "title": "A frightened technician, Kyle Dunn, is shredding handwritten treatment notes on Mercer's orders.",
+          "text": "Midway through the investigation the hero meets Kyle Dunn, who is trying to shred and remove the notes. Short chase or standoff; he is not harmed. Caught or talked down he admits Dr. Mercer told him the notes must disappear.",
+          "crossHint": "someone is destroying paperwork right now; suggest checking the records room and stairwells."
+        },
+        {
+          "id": "lp3_treatment",
+          "title": "The patients received an experimental treatment under a special research authorization with incomplete paperwork.",
+          "text": "The records show the affected patients received an experimental treatment not in their care plans, given by a small group under a special research authorization whose supporting documentation is incomplete. Staff call it informally the regenerative treatment.",
+          "crossHint": "pull the authorization behind the treatment and see who signed it."
+        },
+        {
+          "id": "lp3_mercer",
+          "title": "Dr. Nathaniel Mercer is the physician behind the program.",
+          "text": "The hero identifies Dr. Nathaniel Mercer as the physician responsible. He is not confronted.",
+          "crossHint": "the authorization and Kyle both point to one name; suggest asking who runs the program."
+        }
+      ],
+      "guide": "Renata Cole"
     },
     {
       "id": "oracle_consultation",
@@ -122,7 +191,27 @@
         "The chapter ends when Stone identifies a pattern in the patients' medical readings. Their biological changes appear to be synchronized, as though the patients are responding to a common stimulus."
       ],
       "imagePrompt": "An ORACLE scientific briefing room. Victor Cross stands in his tan trench coat while Adrian Blackwell and Evelyn Stone examine patient scans and biological data on large displays. Blackwell looks intensely curious, while Stone appears concerned. Cinematic realistic superhero science-thriller concept art, no text.",
-      "notYet": "The consultants give an incomplete, uncertain analysis and cannot state the treatment's purpose. Do not stage the synchronized episode, the hidden facility, Marcus Webb's removal to a chamber or a confrontation with Mercer."
+      "notYet": "The consultants give an incomplete, uncertain analysis and cannot state the treatment's purpose. Do not stage the synchronized episode, the hidden facility, Marcus Webb's removal to a chamber or a confrontation with Mercer.",
+      "clues": [
+        {
+          "id": "lp4_beyond",
+          "title": "The treatment is doing more than repairing tissue: it is altering how the body works.",
+          "text": "Blackwell and Stone conclude the treatment alters normal biological processes: faster repair in some, changed reflexes or senses in others. They cannot say what it is for.",
+          "crossHint": "ask the consultants what the treatment is really doing to the body."
+        },
+        {
+          "id": "lp4_stages",
+          "title": "The treatment is given in stages, and the recoveries may be only the first.",
+          "text": "The consultants find evidence of staged administration; the early recoveries may be phase one only. Their analysis stays incomplete.",
+          "crossHint": "ask whether the treatment looks finished or ongoing."
+        },
+        {
+          "id": "lp4_pattern",
+          "title": "Stone identifies a pattern in the patients' medical readings.",
+          "text": "The chapter ends when Evelyn Stone spots a pattern across the patients' readings.",
+          "crossHint": "keep the consultants working through the readings until a pattern shows."
+        }
+      ]
     },
     {
       "id": "the_second_phase",
@@ -149,7 +238,27 @@
         "The chapter ends with a warning that the next activation is imminent. The patients may be in danger if the process continues."
       ],
       "imagePrompt": "A tense hospital ward during a mysterious medical emergency. Several patients experience synchronized reactions as monitors flicker and medical equipment malfunctions. Nurses and doctors rush to help while an unsettling glow reflects across the room. Cinematic realistic superhero thriller art, no text.",
-      "notYet": "Do not reveal the hidden facility's location, confront Mercer, show his full goal or stage the final synchronization. Nothing is resolved: the patients are frightened and not hostile, and the episodes only point to a scheduled second phase."
+      "notYet": "Do not reveal the hidden facility's location, confront Mercer, show his full goal or stage the final synchronization. Nothing is resolved: the patients are frightened and not hostile, and the episodes only point to a scheduled second phase.",
+      "clues": [
+        {
+          "id": "lp5_episode",
+          "title": "The patients suffer a sudden, shared episode; Marcus alone stays awake and aware.",
+          "text": "A recovering patient collapses, equipment malfunctions, then the patient says it is time; the patients react together. Marcus is the only one who stays aware and begs not to be taken back to the chamber. The patients are frightened, not hostile.",
+          "crossHint": "the patients are being affected together; suggest staying on the ward and helping the staff."
+        },
+        {
+          "id": "lp5_interval",
+          "title": "The episodes come at regular intervals, so the second phase is being triggered from outside.",
+          "text": "The hero works out that the episodes recur at predictable intervals, suggesting the second phase is activated remotely or by a system outside the hospital. Mercer has recently accessed a restricted area that is not part of normal patient care.",
+          "crossHint": "compare the times of the episodes; suggest asking the consultants what the pattern means."
+        },
+        {
+          "id": "lp5_imminent",
+          "title": "The next activation is imminent and will involve every treated patient.",
+          "text": "The hero finds evidence the next phase will involve all the treated patients, and a warning arrives that the next activation is imminent.",
+          "crossHint": "check what Mercer was doing in the restricted area and when it will happen."
+        }
+      ]
     },
     {
       "id": "the_hidden_facility",
@@ -179,7 +288,33 @@
         "The chapter ends when the hero discovers that Mercer intends to begin the next phase very soon, regardless of the patients' condition."
       ],
       "imagePrompt": "A concealed medical research laboratory behind a hospital's restricted doors. Rows of advanced treatment chambers, biological monitoring equipment, computers, and clinical workstations fill the sterile room. Research data glows on monitors while Dr. Nathaniel Mercer stands near the main control station. Dark cinematic science-fiction comic-book art, no text.",
-      "notYet": "The hero finds the facility and the records. Do not stage the full conversation and choice with Mercer (next chapter), the final patient synchronization or the shutdown of the control system. Marcus Webb is found but the climax is not played here."
+      "notYet": "The hero finds the facility and the records. Do not stage the full conversation and choice with Mercer (next chapter), the final patient synchronization or the shutdown of the control system. Marcus Webb is found but the climax is not played here.",
+      "clues": [
+        {
+          "id": "lp6_found",
+          "title": "The hero finds the concealed research facility.",
+          "text": "The hero locates the hidden research facility through investigation, surveillance, a security bypass, persuasion or direct confrontation. It has treatment chambers, monitors and data terminals.",
+          "crossHint": "Mercer has left the public offices but the restricted area is still active; suggest getting through the secured door."
+        },
+        {
+          "id": "lp6_marcus",
+          "title": "Marcus Webb has been moved into a treatment chamber.",
+          "text": "The hero finds Marcus Webb inside a chamber despite asking not to be taken back.",
+          "crossHint": "the last enrolled patient is missing from his bed; suggest looking for Marcus."
+        },
+        {
+          "id": "lp6_goal",
+          "title": "Mercer's goal is to fundamentally alter human biology, and the next phase may be irreversible.",
+          "text": "The records show Mercer intends to move beyond accelerated healing to a human adaptation he believes overcomes ordinary limits; the next phase may not be reversible. He regards the dreams and synchronized reactions as expected effects.",
+          "crossHint": "read the research notes and records in the facility closely."
+        },
+        {
+          "id": "lp6_soon",
+          "title": "Mercer will begin the next phase very soon whatever the patients' condition.",
+          "text": "The chapter ends when the hero discovers Mercer intends to begin the next phase very soon regardless of the patients' condition.",
+          "crossHint": "the records give a schedule; suggest checking how soon the next phase starts."
+        }
+      ]
     },
     {
       "id": "the_doctors_choice",
@@ -208,7 +343,27 @@
         "The chapter ends when the next phase begins, either because Mercer activates it or because the hero's intervention triggers an emergency response from the system."
       ],
       "imagePrompt": "A dramatic confrontation inside a sterile experimental laboratory. Dr. Nathaniel Mercer, a determined physician, stands beside a bank of advanced medical control systems while a frightened patient struggles inside a glass treatment chamber. A superhero faces Mercer across the room. Cinematic realistic comic-book medical thriller art, no text.",
-      "notYet": "This is the confrontation and choice with Mercer. Do not resolve the final synchronization, shut down the control system, or give the aftermath. The patients' network and the final treatment come later."
+      "notYet": "This is the confrontation and choice with Mercer. Do not resolve the final synchronization, shut down the control system, or give the aftermath. The patients' network and the final treatment come later.",
+      "clues": [
+        {
+          "id": "lp7_mercer",
+          "title": "The hero confronts Dr. Mercer and hears why he believes in his work.",
+          "text": "The hero faces Mercer, calm, idealistic and obsessive, who calls Marcus 'my last patient' and the proof the process works.",
+          "crossHint": "Mercer is waiting; suggest speaking with him."
+        },
+        {
+          "id": "lp7_choice",
+          "title": "The hero decides how to handle him: talk, evidence, intimidation or force.",
+          "text": "The hero makes a meaningful choice about how to handle Mercer. Whether the patients understood the risks stays an open question.",
+          "crossHint": "decide how you want to deal with Mercer."
+        },
+        {
+          "id": "lp7_phase",
+          "title": "The next phase begins, activated by Mercer or by an emergency response to the hero.",
+          "text": "The chapter ends when the next phase begins, either because Mercer activates it or because the hero's intervention triggers the system.",
+          "crossHint": "the confrontation ends with the system waking; follow through on your choice."
+        }
+      ]
     },
     {
       "id": "the_patient_network",
@@ -238,7 +393,21 @@
         "The chapter ends when the hero reaches the central treatment controls and discovers that the process is approaching an irreversible threshold."
       ],
       "imagePrompt": "A dramatic hospital research ward where multiple patients sit upright in separate treatment chambers, all looking in the same direction. Medical monitors display synchronized readings, overhead lights flicker, and automated doors open in the background. An unsettling science-fiction medical thriller scene, realistic comic-book art, no text.",
-      "notYet": "Protect the patients and prevent the process from advancing, but do not complete the shutdown or the climax: the central control system is still running at the end of this chapter. No aftermath scene."
+      "notYet": "Protect the patients and prevent the process from advancing, but do not complete the shutdown or the climax: the central control system is still running at the end of this chapter. No aftermath scene.",
+      "clues": [
+        {
+          "id": "lp8_protect",
+          "title": "The hero protects the patients from the synchronization's hazards.",
+          "text": "The hero keeps patients safe as doors unlock, equipment activates and the patients speak in unison. Marcus can act as a bridge to the others.",
+          "crossHint": "the patients need protecting from the facility as it reacts; suggest helping them."
+        },
+        {
+          "id": "lp8_controls",
+          "title": "The hero reaches the central treatment controls and learns the process is nearing an irreversible threshold.",
+          "text": "The chapter ends when the hero reaches the central controls and discovers the process is approaching an irreversible threshold. Blackwell and Stone disagree about how to stop it.",
+          "crossHint": "the synchronization comes from one place; suggest heading for the central controls."
+        }
+      ]
     },
     {
       "id": "the_final_treatment",
@@ -269,7 +438,21 @@
         "The chapter ends when the system is shut down or otherwise brought under control."
       ],
       "imagePrompt": "A climactic superhero scene in a medical research laboratory. A central experimental treatment machine overloads with electrical sparks and glowing energy while a hero works to shut it down. Behind glass, patients are visible in treatment chambers as emergency lights flash. Dramatic cinematic comic-book art, no text.",
-      "notYet": "This is the climax: resolve the shutdown here. Do not play the aftermath, the ORACLE debrief or the closing Marcus Webb scene; those belong to the last chapter."
+      "notYet": "This is the climax: resolve the shutdown here. Do not play the aftermath, the ORACLE debrief or the closing Marcus Webb scene; those belong to the last chapter.",
+      "clues": [
+        {
+          "id": "lp9_stop",
+          "title": "The final treatment phase is stopped: the system is shut down or brought under control.",
+          "text": "The hero interrupts or safely shuts down the process (cutting power, reversing the sequence, isolating the patients or another solution). Blackwell and Stone's advice helps but is not infallible.",
+          "crossHint": "the system is nearing its limit; suggest choosing between Blackwell's and Stone's approaches or your own."
+        },
+        {
+          "id": "lp9_patients",
+          "title": "The patients are protected.",
+          "text": "The patients are kept safe through the shutdown.",
+          "crossHint": "protect the patients while the system winds down."
+        }
+      ]
     },
     {
       "id": "the_last_patient",
@@ -300,7 +483,78 @@
         "Leave the meaning of this final detail unresolved. It is an optional mystery for a future adventure, not confirmation of a new established entity, villain, or connection to existing ULTRAS lore."
       ],
       "imagePrompt": "A quiet hospital room in the early morning after a crisis. A recovering patient sits beside the window looking out over New York City. A doctor checks the patient's chart while Victor Cross stands in the hallway speaking with ORACLE personnel. The atmosphere is hopeful but carries a subtle sense of mystery. Cinematic realistic comic-book art, no text.",
-      "notYet": "This is the aftermath only. Do not start a new fight, reopen the shutdown or begin a new storyline."
+      "notYet": "This is the aftermath only. Do not start a new fight, reopen the shutdown or begin a new storyline.",
+      "clues": [
+        {
+          "id": "lp10_oracle",
+          "title": "ORACLE secures the facility and the patients are stabilized.",
+          "text": "Victor Cross and an ORACLE recovery team secure the facility and help the patients; the aftermath fits how the climax ended.",
+          "crossHint": "let ORACLE take over the facility and see to the patients."
+        },
+        {
+          "id": "lp10_marcus",
+          "title": "The closing scene with Marcus Webb.",
+          "text": "Marcus Webb is present in the closing scene.",
+          "crossHint": "find Marcus before you leave."
+        },
+        {
+          "id": "lp10_mercer",
+          "title": "Dr. Mercer's fate is settled.",
+          "text": "Mercer is detained, cooperates with ORACLE or faces legal consequences; his story ends here.",
+          "crossHint": "settle what happens to Mercer."
+        }
+      ]
+    }
+  ],
+  "guide": "Victor Cross",
+  "secrets": [
+    {
+      "pattern": "Kyle Dunn|Dunn",
+      "until": "the_missing_records",
+      "note": "the technician is first met in chapter three"
+    },
+    {
+      "pattern": "Mercer",
+      "until": "the_missing_records",
+      "untilClue": "lp3_kyle",
+      "note": "the doctor is first named in chapter three"
+    },
+    {
+      "pattern": "ORACLE|Victor Cross|Blackwell|Evelyn Stone|Adrian",
+      "until": "oracle_consultation",
+      "note": "ORACLE joins the story in chapter four"
+    },
+    {
+      "pattern": "synchroni[sz]\\w*",
+      "until": "the_second_phase",
+      "note": "the synchronized episodes begin in chapter five"
+    },
+    {
+      "pattern": "hidden facility|treatment chambers?",
+      "until": "the_hidden_facility",
+      "note": "the facility is found in chapter six"
+    }
+  ],
+  "lockedPlaces": [
+    {
+      "pattern": "hospital records|records room|medical records|patient files|charts",
+      "until": "the_missing_records",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked door, a staff member who deflects, a records request that goes nowhere, or a lead that points somewhere else first"
+    },
+    {
+      "pattern": "oracle|victor cross|headquarters",
+      "until": "oracle_consultation",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked door, a staff member who deflects, a records request that goes nowhere, or a lead that points somewhere else first"
+    },
+    {
+      "pattern": "hidden facility|treatment chambers?|restricted (?:research )?(?:area|wing)",
+      "until": "the_hidden_facility",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked door, a staff member who deflects, a records request that goes nowhere, or a lead that points somewhere else first"
+    },
+    {
+      "pattern": "mercer",
+      "until": "the_hidden_facility",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked door, a staff member who deflects, a records request that goes nowhere, or a lead that points somewhere else first"
     }
   ]
 }

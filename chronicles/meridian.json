@@ -20,7 +20,21 @@
         "TONE: Pulpy, cinematic, a little wry, but treat danger and civilians with real weight."
       ],
       "imagePrompt": "Night in a city: an apartment tower with flames blazing from the windows of its eleventh floor, thick smoke, tenants running out into the street in nightclothes, fire trucks parked at the end of the block, orange firelight on wet pavement.",
-      "notYet": "Warden Ash and the Cinder Syndicate's name are NOT revealed here, and the hero does not learn who is behind the fire. Do not show the black-market auction, Marlow Pike's tip, the relay tower, the blackout plot or any confrontation with Ash. The only lead is the hidden jammer."
+      "notYet": "Warden Ash and the Cinder Syndicate's name are NOT revealed here, and the hero does not learn who is behind the fire. Do not show the black-market auction, Marlow Pike's tip, the relay tower, the blackout plot or any confrontation with Ash. The only lead is the hidden jammer.",
+      "clues": [
+        {
+          "id": "mer1_rescue",
+          "title": "The residents are out of the burning building.",
+          "text": "Civilians are rescued or evacuated in a way that uses the hero's powers and stats. Include real tension (a trapped child, a resident refusing to leave) and make sure anyone still in danger is actually freed before this counts.",
+          "crossHint": "the fire captain urges the hero to get the people out first; point to whoever is still trapped or struggling above."
+        },
+        {
+          "id": "mer1_device",
+          "title": "A small scorched signal jammer was hidden near where the fire started: this was arson.",
+          "text": "The hero finds a small scorched device (a signal jammer) hidden near the fire's origin point, showing the fire was arson and not an accident. Do not reveal who planted it.",
+          "crossHint": "the radios died two blocks out; suggest tracing the jamming hum to its source near where the fire began."
+        }
+      ]
     },
     {
       "id": "ch2",
@@ -41,7 +55,28 @@
         "TONE: Noir-tinged heist energy — tension, banter, a sense that everyone here has an angle."
       ],
       "imagePrompt": "Interior of an old dockside grain exchange at night: tall rusted silos, a catwalk, a few shadowy figures in dark jackets gathered around a table under a single hanging work lamp, a small metal device with an ember-inside-a-broken-ring mark on the table.",
-      "notYet": "Do not stage the final confrontation with Warden Ash at the relay tower, and do not let the hero defeat or capture Ash here. The hero may only learn who Ash is and that the relay tower is the target. The blackout is not triggered and the charges are not found or disarmed in this chapter."
+      "notYet": "Do not stage the final confrontation with Warden Ash at the relay tower, and do not let the hero defeat or capture Ash here. The hero may only learn who Ash is and that the relay tower is the target. The blackout is not triggered and the charges are not found or disarmed in this chapter.",
+      "clues": [
+        {
+          "id": "mer2_inside",
+          "title": "The hero gets inside the auction.",
+          "text": "The hero finds a way into the black-market auction at the old grain exchange (stealth, disguise, force, guile or their own idea). Detection leads to a chase or standoff, not an instant fail.",
+          "crossHint": "Marlow Pike said the auction starts at midnight; suggest the hero decide how to get through the door."
+        },
+        {
+          "id": "mer2_ash",
+          "title": "The Syndicate's leader goes by Warden Ash.",
+          "text": "The hero learns the Syndicate's leader is called Warden Ash, by any route (an overheard name, a ledger, a captured henchman). If the hero fights Ash he always escapes before the chapter ends.",
+          "crossHint": "somebody at the auction runs it; suggest listening to who the buyers and guards answer to."
+        },
+        {
+          "id": "mer2_tower",
+          "title": "Ash's next target is the central relay tower.",
+          "text": "The hero learns the Syndicate's next target is the Meridian City power authority's central relay tower.",
+          "crossHint": "what is being auctioned is the next job; suggest finding out what the next target is."
+        }
+      ],
+      "guide": "Marlow Pike"
     },
     {
       "id": "ch3",
@@ -62,7 +97,64 @@
         "TONE: Big, cinematic, a little triumphant, with a final beat that leaves a door open for \"next time.\""
       ],
       "imagePrompt": "The Meridian City central relay tower at night, a masked figure in a long black coat and a pale cracked ceramic mask with dark round lenses standing on a high steel lattice platform above a lit city grid and a sprawling electrical substation, dramatic dark blue sky, cinematic superhero comic-book realism, no text.",
-      "notYet": "This is the finale: resolve Ash, the charges and the blackout threat here. Do not resolve the 'larger heist' behind the blackout; leave it vague and ominous as a sequel hook."
+      "notYet": "This is the finale: resolve Ash, the charges and the blackout threat here. Do not resolve the 'larger heist' behind the blackout; leave it vague and ominous as a sequel hook.",
+      "clues": [
+        {
+          "id": "mer3_charges",
+          "title": "The charges on the substation are disarmed or stopped.",
+          "text": "The hero disarms or neutralizes the remote-detonation charges before the blackout is triggered, or finds another compelling way to stop them.",
+          "crossHint": "Warden Ash controls the charges; suggest the hero find a way to stop the blackout while he is distracted."
+        },
+        {
+          "id": "mer3_ash",
+          "title": "Warden Ash is overcome.",
+          "text": "The hero overcomes Warden Ash by combat, tactics or cleverness. Ash gets one genuine complication or twist first.",
+          "crossHint": "the hero cannot let Ash reach the trigger; suggest facing him on the platform above the substation."
+        }
+      ],
+      "guide": "a power authority engineer on the radio"
+    }
+  ],
+  "guide": "a Meridian City fire captain",
+  "secrets": [
+    {
+      "pattern": "Cinder Syndicate",
+      "until": "ch2",
+      "note": "the crew's name is first learned through Marlow Pike in chapter two"
+    },
+    {
+      "pattern": "Marlow Pike",
+      "until": "ch2",
+      "note": "the tip source is first met in chapter two"
+    },
+    {
+      "pattern": "Warden Ash",
+      "until": "ch3",
+      "untilClue": "mer2_ash",
+      "note": "the leader's name is learned at the auction"
+    },
+    {
+      "pattern": "relay tower|substation",
+      "until": "ch3",
+      "untilClue": "mer2_tower",
+      "note": "the target is learned at the auction"
+    },
+    {
+      "pattern": "grain exchange",
+      "until": "ch2",
+      "note": "the auction site is first learned in chapter two"
+    }
+  ],
+  "lockedPlaces": [
+    {
+      "pattern": "grain exchange|black[- ]market auction",
+      "until": "ch2",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked gate, a dead-end lead, a closed-mouthed witness or a clue that points somewhere else first; Ashfall Heights comes first"
+    },
+    {
+      "pattern": "relay tower|substation|power authority",
+      "until": "ch3",
+      "obstacle": "the way is blocked or the information does not exist yet: a locked gate, a dead-end lead, a closed-mouthed witness or a clue that points somewhere else first"
     }
   ]
 }

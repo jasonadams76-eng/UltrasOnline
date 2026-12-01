@@ -20,7 +20,21 @@
         "TONE: Tense, atmospheric, mystery-forward — the sense that something has gone quietly, deeply wrong beneath an ordinary night."
       ],
       "imagePrompt": "A dense downtown city at night with six full blocks completely dark: no streetlights, no lit windows. Cars stopped dead in a wide intersection with headlights off, small groups of people standing on the sidewalk looking up at the rooftops. One thin jagged streak of black lightning arcs across the dim blue-gray sky above the buildings. Wet asphalt, eerie quiet.",
-      "notYet": "Do not name the Eclipse Collective, the Void Emperor, the seven fragments, Dr. Amara Voss, the underground lab or the dimensional anchors. The hero finds only the black crystal and the Shades, and learns nothing about who caused the blackout."
+      "notYet": "Do not name the Eclipse Collective, the Void Emperor, the seven fragments, Dr. Amara Voss, the underground lab or the dimensional anchors. The hero finds only the black crystal and the Shades, and learns nothing about who caused the blackout.",
+      "clues": [
+        {
+          "id": "ecl1_shades",
+          "title": "The hero deals with the Shades and the trapped civilians.",
+          "text": "The hero fights or evades the Shades (hostile living shadow) and gets trapped civilians to safety, using the hero's powers and stats.",
+          "crossHint": "civilians are trapped in the dark; suggest helping them out and dealing with the shadows."
+        },
+        {
+          "id": "ecl1_crystal",
+          "title": "At the epicenter lies a pulsing black crystal in the rubble, and the hero takes it.",
+          "text": "The hero finds the black crystal at the blackout's epicenter and takes it. Learn nothing of who made it.",
+          "crossHint": "something at the epicenter is pulsing; suggest searching the rubble where the blackout began."
+        }
+      ]
     },
     {
       "id": "ecl2",
@@ -39,7 +53,28 @@
         "TONE: Escalating dread — a quiet, cerebral scene curdling fast into a home invasion by very capable, very calm professionals."
       ],
       "imagePrompt": "A cluttered university physics lab at night, a woman scientist in a lab coat at a desk lit by a single desk lamp, holding up a faceted black crystal that glows with a slow pulsing violet light, monitors and oscilloscopes around her, a dark hallway visible through the open door.",
-      "notYet": "Dr. Voss's findings are preliminary: the crystal is 'unlocking' something. Do not reveal the Void Emperor, the seven fragments, the observatory or the Collective's true goal. The mercenaries' emblem is seen, but their organization is not explained. No underground facility yet."
+      "notYet": "Dr. Voss's findings are preliminary: the crystal is 'unlocking' something. Do not reveal the Void Emperor, the seven fragments, the observatory or the Collective's true goal. The mercenaries' emblem is seen, but their organization is not explained. No underground facility yet.",
+      "clues": [
+        {
+          "id": "ecl2_voss",
+          "title": "Dr. Voss's preliminary finding: the crystal is a key that unlocks something.",
+          "text": "Voss explains the crystal radiates something not on any known spectrum and seems built as a key, not a battery. Preliminary only.",
+          "crossHint": "ask Dr. Voss what she has found out about the crystal."
+        },
+        {
+          "id": "ecl2_attack",
+          "title": "The lab is attacked by mercenaries after the crystal, and the attack is beaten off.",
+          "text": "A drone probes the lab, then a mercenary team arrives. The hero protects Voss and the crystal.",
+          "crossHint": "someone wants the crystal; suggest holding the lab and protecting Dr. Voss."
+        },
+        {
+          "id": "ecl2_tablet",
+          "title": "The hero takes a captured tablet with sealed-subway maps, plus the mercenaries' emblem.",
+          "text": "The hero captures a mercenary's tablet holding annotated maps of long-sealed subway tunnels, and sees the emblem on the mercenaries' gear. Nothing explains the organization.",
+          "crossHint": "a captured mercenary or his tablet will show where they came from; suggest going through what they left."
+        }
+      ],
+      "guide": "Dr. Amara Voss"
     },
     {
       "id": "ecl3",
@@ -57,7 +92,28 @@
         "TONE: Claustrophobic, unsettling, techno-horror creeping into pulp-adventure — the Collective's first real monster."
       ],
       "imagePrompt": "An open steel hatch in a city street leading down to a rusted service ladder in an abandoned subway tunnel, peeling tile walls, a single flashlight beam cutting through dust, old track disappearing into darkness.",
-      "notYet": "Do not reveal the Void Emperor, the seven fragments or the observatory. Project Revenant and the prisoners are the focus. The three dimensional anchors, the Hunter and city-wide distortions belong to later chapters."
+      "notYet": "Do not reveal the Void Emperor, the seven fragments or the observatory. Project Revenant and the prisoners are the focus. The three dimensional anchors, the Hunter and city-wide distortions belong to later chapters.",
+      "clues": [
+        {
+          "id": "ecl3_prisoners",
+          "title": "The hero frees the surviving prisoners.",
+          "text": "The hero gets through the guards and automated defenses and frees the prisoners from the holding block.",
+          "crossHint": "a handful of people are held partway into the facility; suggest finding them."
+        },
+        {
+          "id": "ecl3_collective",
+          "title": "The facility belongs to the Eclipse Collective, which experiments on people with crystal exposure.",
+          "text": "Documents or a guard reveal the Eclipse Collective runs the site and experiments on abducted test subjects with crystal exposure.",
+          "crossHint": "paperwork or a guard's gear will say who runs this place; suggest searching an office or questioning a guard."
+        },
+        {
+          "id": "ecl3_revenant",
+          "title": "The hero defeats or escapes Project Revenant, a warped former test subject.",
+          "text": "The hero faces Project Revenant, a former test subject warped by crystal exposure, and defeats, subdues or escapes it.",
+          "crossHint": "something is stalking the lower levels; suggest preparing before going deeper."
+        }
+      ],
+      "guide": "Dr. Amara Voss"
     },
     {
       "id": "ecl4",
@@ -75,7 +131,28 @@
         "TONE: Big disaster-movie energy, high stakes, whole-city scale, tinged with the same wrongness established since Chapter One."
       ],
       "imagePrompt": "A city street at dusk where the sky has a visible crack-like distortion, streetlights glowing violet, a skyscraper in the distance half faded out as if flickering out of existence, pedestrians on the sidewalk frozen and staring upward.",
-      "notYet": "Destroy the three anchors and save civilians. Do not introduce the Hunter as an attacker, the observatory, the Void Emperor's name or story, or the Shadow Conduits and Shadow Titans."
+      "notYet": "Destroy the three anchors and save civilians. Do not introduce the Hunter as an attacker, the observatory, the Void Emperor's name or story, or the Shadow Conduits and Shadow Titans.",
+      "clues": [
+        {
+          "id": "ecl4_anchors_seen",
+          "title": "Three dimensional anchors are warping the city, and the hero locates them.",
+          "text": "The hero learns the distortions radiate from three crystal-powered anchors at separate city sites and identifies where they are.",
+          "crossHint": "Dr. Voss is tracing the distortions; suggest asking her where they come from."
+        },
+        {
+          "id": "ecl4_destroy",
+          "title": "All three anchors are destroyed.",
+          "text": "The hero destroys all three anchors, one at a time, against guards and small dimensional hazards.",
+          "crossHint": "the anchors must be shut down; suggest picking one and going there."
+        },
+        {
+          "id": "ecl4_civilians",
+          "title": "Civilians caught by the distortions are saved.",
+          "text": "The hero gets civilians out of gravity wells and tears while working on the anchors.",
+          "crossHint": "people are in danger at each site; suggest helping them as you go."
+        }
+      ],
+      "guide": "Dr. Amara Voss"
     },
     {
       "id": "ecl5",
@@ -94,7 +171,27 @@
         "TONE: Tense cat-and-mouse thriller energy — the hero on the back foot for once, no safe place to breathe."
       ],
       "imagePrompt": "A rooftop at night with a large electronic billboard behind a water tower, a bullet hole punched through the water tower with water streaming out, a lone figure ducking behind a vent, city skyline in the background.",
-      "notYet": "The Hunter stalks and is defeated here, and the data drive is recovered. Do not reveal the Void Emperor's story, the seven fragments or the observatory here; the drive can only point toward the next location. No Shadow Conduits or Titans."
+      "notYet": "The Hunter stalks and is defeated here, and the data drive is recovered. Do not reveal the Void Emperor's story, the seven fragments or the observatory here; the drive can only point toward the next location. No Shadow Conduits or Titans.",
+      "clues": [
+        {
+          "id": "ecl5_survive",
+          "title": "The hero survives the Hunter's first strikes.",
+          "text": "The hero endures at least one attack from the Hunter, a master marksman with a cloaking, tracking or grapple gadget.",
+          "crossHint": "someone has you in their sights; suggest finding cover and spotting where the shot came from."
+        },
+        {
+          "id": "ecl5_defeat",
+          "title": "The Hunter is defeated.",
+          "text": "The hero outmaneuvers and defeats the Hunter over the course of the chapter.",
+          "crossHint": "the Hunter is stalking you; suggest setting a trap or turning the hunt around."
+        },
+        {
+          "id": "ecl5_drive",
+          "title": "The Hunter's encrypted data drive points to a location in the mountains.",
+          "text": "The hero recovers the Hunter's encrypted drive and decrypts enough to find coordinates for a mountain site. Do not explain what is there.",
+          "crossHint": "the Hunter carried a drive; suggest going through the Hunter's gear and decrypting it."
+        }
+      ]
     },
     {
       "id": "ecl6",
@@ -113,7 +210,33 @@
         "TONE: Awe and dread in equal measure — the pulp mystery cracking open into cosmic stakes."
       ],
       "imagePrompt": "An abandoned mountain observatory with a dark dome under a starry sky, a derelict telescope hall inside, a stone stairway spiraling down into rock beneath it, faint violet light pulsing from below.",
-      "notYet": "The archive teaches the truth about the Void Emperor and the seals. Do not stage the seventh-fragment temple, the Shadow Conduits or Titans, the entry to the Emperor's prison or the final battle."
+      "notYet": "The archive teaches the truth about the Void Emperor and the seals. Do not stage the seventh-fragment temple, the Shadow Conduits or Titans, the entry to the Emperor's prison or the final battle.",
+      "clues": [
+        {
+          "id": "ecl6_infiltrate",
+          "title": "The hero gets past the observatory's guards.",
+          "text": "The hero infiltrates or fights through the observatory's guarded surface levels.",
+          "crossHint": "the observatory is guarded; suggest working out how to get inside."
+        },
+        {
+          "id": "ecl6_archive",
+          "title": "The hero finds the ancient archive chamber under the telescope hall.",
+          "text": "The hero descends the stairway into the stone archive beneath the telescope hall.",
+          "crossHint": "something is under the telescope hall; suggest looking for a way down."
+        },
+        {
+          "id": "ecl6_emperor",
+          "title": "The archive tells of the Void Emperor, imprisoned by seven crystal fragments, which the Collective is collecting.",
+          "text": "The hero reads the archive: the Void Emperor was imprisoned by an ancient order using seven crystal fragments as the seal, and the Collective is gathering them. The hero's crystal is one.",
+          "crossHint": "read the archive's carvings and records; suggest asking Dr. Voss or ORACLE to help translate."
+        },
+        {
+          "id": "ecl6_seventh",
+          "title": "One fragment is still missing, hidden at a temple the Collective has just located.",
+          "text": "The archive shows only the seventh fragment is unaccounted for, in a sealed temple the Collective has just found.",
+          "crossHint": "the archive counts the fragments; suggest working out how many are still missing."
+        }
+      ]
     },
     {
       "id": "ecl7",
@@ -132,7 +255,27 @@
         "TONE: High-adventure spectacle curdling into a genuine gut-punch loss — Empire Strikes Back energy."
       ],
       "imagePrompt": "The blasted-open stone gate of an ancient temple in the jungle, scorch marks and rubble from fresh explosive charges, thin smoke rising, tracks of boots in the dust leading inside, dim afternoon light.",
-      "notYet": "The race for the seventh fragment happens here. Do not start the full ritual, the four Shadow Conduits, or the Shadow Titans, and do not enter the Void Emperor's prison. The Emperor does not appear."
+      "notYet": "The race for the seventh fragment happens here. Do not start the full ritual, the four Shadow Conduits, or the Shadow Titans, and do not enter the Void Emperor's prison. The Emperor does not appear.",
+      "clues": [
+        {
+          "id": "ecl7_temple",
+          "title": "The hero gets through the temple's traps and puzzles.",
+          "text": "The hero enters the temple and handles its guardian puzzles and traps.",
+          "crossHint": "the temple is trapped; suggest studying the gate and the floor ahead before moving."
+        },
+        {
+          "id": "ecl7_rivals",
+          "title": "The hero deals with the Collective soldiers and the rival treasure hunters.",
+          "text": "The hero handles the Collective soldiers and the rival treasure hunters racing for the same prize.",
+          "crossHint": "others are inside; suggest watching who else is here before going deeper."
+        },
+        {
+          "id": "ecl7_fragment",
+          "title": "The hero reaches the seventh fragment's sanctum and secures or destroys it, or fails to.",
+          "text": "The hero reaches the inner sanctum and secures, hides or loses the seventh fragment. The result carries into the next chapter.",
+          "crossHint": "the sanctum is the goal; suggest making your way to the fragment."
+        }
+      ]
     },
     {
       "id": "ecl8",
@@ -151,7 +294,21 @@
         "TONE: Apocalyptic disaster-movie spectacle, all-out action, with an unavoidable dark turn at the very end."
       ],
       "imagePrompt": "A city under a bruise-purple sky, four huge pillars of dark violet light rising from different parts of the skyline, a visible crack across the sky, rust-colored streetlights, people standing frozen in the middle of a street.",
-      "notYet": "Destroy the four Conduits and face the Shadow Titans here. Do not enter the Emperor's prison dimension, show the Chains of Eternity or fear-manifestations, or fight the Collective's leader or the Emperor."
+      "notYet": "Destroy the four Conduits and face the Shadow Titans here. Do not enter the Emperor's prison dimension, show the Chains of Eternity or fear-manifestations, or fight the Collective's leader or the Emperor.",
+      "clues": [
+        {
+          "id": "ecl8_conduits",
+          "title": "The hero locates the four Shadow Conduits.",
+          "text": "The hero identifies the four pylons and their positions across the city.",
+          "crossHint": "four pillars are visible; suggest picking one and going."
+        },
+        {
+          "id": "ecl8_destroy",
+          "title": "All four Conduits are destroyed.",
+          "text": "The hero destroys all four Shadow Conduits, facing down or driving off each Shadow Titan.",
+          "crossHint": "the Conduits must come down; suggest destroying one at a time."
+        }
+      ]
     },
     {
       "id": "ecl9",
@@ -169,7 +326,27 @@
         "TONE: Surreal, introspective, high-tension — Inception-meets-cosmic-horror inside a body-horror dimension, resolving into a triumphant escape."
       ],
       "imagePrompt": "A surreal otherworldly landscape of tilted floating stone platforms under a sky with no sun, four chains of black light stretching across the distance holding a huge dark shape in place, strange colors bleeding across the horizon.",
-      "notYet": "Destroy the four Chains and escape the collapsing dimension here. Do not fight the Collective's leader, let the Void Emperor fully emerge, or use the black crystal for the final seal. That is the last chapter."
+      "notYet": "Destroy the four Chains and escape the collapsing dimension here. Do not fight the Collective's leader, let the Void Emperor fully emerge, or use the black crystal for the final seal. That is the last chapter.",
+      "clues": [
+        {
+          "id": "ecl9_enter",
+          "title": "The hero crosses into the Emperor's prison dimension.",
+          "text": "The hero enters the prison dimension and finds the four chains.",
+          "crossHint": "the way in is through the rift; suggest following the pull of the dark light."
+        },
+        {
+          "id": "ecl9_chains",
+          "title": "All four Chains of Eternity are broken, each guarded by a manifestation of the hero's own fear.",
+          "text": "The hero destroys the four chains, each guarded by a fear or doubt drawn from the hero's own bio, origin or weakness.",
+          "crossHint": "each chain is guarded by something personal; suggest facing one at a time."
+        },
+        {
+          "id": "ecl9_escape",
+          "title": "The hero escapes the collapsing dimension.",
+          "text": "The hero gets out as the dimension collapses.",
+          "crossHint": "the dimension is failing; suggest finding the way out."
+        }
+      ]
     },
     {
       "id": "ecl10",
@@ -190,7 +367,100 @@
         "TONE: Maximum cinematic stakes — triumphant, cosmic, a little haunting at the very last line, leaving a door open for a future chronicle."
       ],
       "imagePrompt": "A torn, glowing black rift in the night sky above a mountain observatory, a robed figure standing at its center with arms raised while streams of shadow energy flow into them, stars visible inside the rift.",
-      "notYet": "This is the finale: resolve the leader, the Void Emperor and the crystal here, in order. Do not begin a new storyline."
+      "notYet": "This is the finale: resolve the leader, the Void Emperor and the crystal here, in order. Do not begin a new storyline.",
+      "clues": [
+        {
+          "id": "ecl10_leader",
+          "title": "The Collective's leader is defeated and is consumed to complete the Emperor's awakening.",
+          "text": "The hero defeats the leader, who is then consumed by the shadow energy.",
+          "crossHint": "the leader is the first fight; suggest going for the leader."
+        },
+        {
+          "id": "ecl10_emperor",
+          "title": "The Void Emperor is fought and sealed.",
+          "text": "The hero fights the Void Emperor and seals it with the black crystal.",
+          "crossHint": "the Emperor is emerging; suggest using the crystal to seal it."
+        },
+        {
+          "id": "ecl10_end",
+          "title": "The aftermath is resolved.",
+          "text": "The story closes with the aftermath.",
+          "crossHint": "finish the story; suggest settling what the hero does now."
+        }
+      ]
+    }
+  ],
+  "guide": "Victor Cross",
+  "secrets": [
+    {
+      "pattern": "Amara|Voss",
+      "until": "ecl2",
+      "note": "the physicist is first met in chapter two"
+    },
+    {
+      "pattern": "Project Revenant|Revenant",
+      "until": "ecl3",
+      "note": "the mini-boss is found in the tunnels in chapter three"
+    },
+    {
+      "pattern": "Eclipse Collective|the Collective",
+      "until": "ecl3",
+      "untilClue": "ecl3_collective",
+      "note": "the organization is named in the tunnels in chapter three"
+    },
+    {
+      "pattern": "dimensional anchors?",
+      "until": "ecl4",
+      "note": "the anchors are first learned in chapter four"
+    },
+    {
+      "pattern": "the Hunter",
+      "until": "ecl5",
+      "note": "the Hunter arrives in chapter five"
+    },
+    {
+      "pattern": "Void Emperor|the Emperor|seven (?:crystal )?fragments?|ancient order",
+      "until": "ecl6",
+      "untilClue": "ecl6_emperor",
+      "note": "the truth is learned in the observatory archive in chapter six"
+    },
+    {
+      "pattern": "observatory",
+      "until": "ecl6",
+      "untilClue": "ecl5_drive",
+      "note": "the observatory is learned from the Hunter's drive in chapter five"
+    },
+    {
+      "pattern": "Shadow Conduits?|Shadow Titans?",
+      "until": "ecl8",
+      "note": "the conduits appear in chapter eight"
+    },
+    {
+      "pattern": "Chains of Eternity",
+      "until": "ecl9",
+      "note": "the chains are met in the prison in chapter nine"
+    }
+  ],
+  "lockedPlaces": [
+    {
+      "pattern": "subway|tunnels?|Meridian Ave",
+      "until": "ecl3",
+      "obstacle": "the way is blocked or the information does not exist yet: a sealed door, a dead lead, an official who stonewalls, or a trail that points somewhere else first"
+    },
+    {
+      "pattern": "observatory",
+      "until": "ecl6",
+      "obstacle": "the way is blocked or the information does not exist yet: a sealed door, a dead lead, an official who stonewalls, or a trail that points somewhere else first"
+    },
+    {
+      "pattern": "sealed temple|ancient temple|the temple",
+      "until": "ecl7",
+      "obstacle": "the way is blocked or the information does not exist yet: a sealed door, a dead lead, an official who stonewalls, or a trail that points somewhere else first"
+    },
+    {
+      "pattern": "\\bprison dimension\\b|\\bthe rift\\b|the Emperor's dimension",
+      "until": "ecl9",
+      "obstacle": "the way is blocked or the information does not exist yet: a sealed door, a dead lead, an official who stonewalls, or a trail that points somewhere else first"
     }
   ]
 }

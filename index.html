@@ -1597,23 +1597,27 @@ function validateAdventure(doc, fileName){
     if(!joinLines(ch.gmInstructions).trim()) bad(n + ' is missing "gmInstructions"');
   });
   const chIds = new Set(doc.chapters.map(c => c.id));
+  const clueIds = new Set(); doc.chapters.forEach(c => (Array.isArray(c.clues) ? c.clues : []).forEach(k => { const id = String(k && k.id || '').toLowerCase(); if(clueIds.has(id)) bad('duplicate clue id "' + id + '"'); clueIds.add(id); }));
   for(const list of [doc.secrets, doc.lockedPlaces]){
     (Array.isArray(list) ? list : []).forEach((x, i) => {
       try{ new RegExp(String(x && x.pattern || ''), 'i'); }catch(e){ bad('a "pattern" is not a valid expression: ' + (x && x.pattern)); }
       if(x && x.until && !chIds.has(x.until)) bad('"until" names an unknown chapter id: ' + x.until);
+      if(x && x.untilClue && !clueIds.has(String(x.untilClue).toLowerCase())) bad('"untilClue" names an unknown clue id: ' + x.untilClue);
     });
   }
   return {
     id: doc.id, title: doc.title, tagline: doc.tagline, blurb: doc.blurb,
     facts: doc.facts ? joinLines(doc.facts) : '',
-    secrets: (Array.isArray(doc.secrets) ? doc.secrets : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), note: String(x && x.note || '') })).filter(x => x.pattern && x.until),
-    lockedPlaces: (Array.isArray(doc.lockedPlaces) ? doc.lockedPlaces : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), obstacle: joinLines(x && x.obstacle) })).filter(x => x.pattern && x.until),
+    guide: doc.guide ? String(doc.guide) : '',
+    secrets: (Array.isArray(doc.secrets) ? doc.secrets : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), untilClue: String(x && x.untilClue || ''), note: String(x && x.note || '') })).filter(x => x.pattern && x.until),
+    lockedPlaces: (Array.isArray(doc.lockedPlaces) ? doc.lockedPlaces : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), untilClue: String(x && x.untilClue || ''), obstacle: joinLines(x && x.obstacle) })).filter(x => x.pattern && x.until),
     chapters: doc.chapters.map(ch => ({
       id: ch.id, title: ch.title, eyebrow: ch.eyebrow,
       opening: joinLines(ch.opening), gmInstructions: joinLines(ch.gmInstructions),
       notYet: ch.notYet ? joinLines(ch.notYet) : '',
       imagePrompt: ch.imagePrompt ? String(ch.imagePrompt) : '',
       escalations: (Array.isArray(ch.escalations) ? ch.escalations : []).map(e => ({ after: Math.floor(Number(e && e.after)), text: joinLines(e && e.text).trim() })).filter(e => e.after >= 1 && e.text),
+      guide: ch.guide ? String(ch.guide) : '',
       clues: (Array.isArray(ch.clues) ? ch.clues : []).map(c => ({ id: String(c && c.id || '').toLowerCase(), title: String(c && c.title || ''), text: joinLines(c && c.text), crossHint: joinLines(c && c.crossHint) })).filter(c => /^[a-z0-9_]+$/.test(c.id) && c.title && c.text),
       hoursBefore: (ch.hoursBefore != null && isFinite(Number(ch.hoursBefore)) && Number(ch.hoursBefore) >= 0) ? Number(ch.hoursBefore) : null
     }))
@@ -1893,7 +1897,7 @@ const GEMINI_API_KEY = (window.ULTRAS_CONFIG && window.ULTRAS_CONFIG.geminiApiKe
 /* ---------- Update notice ----------
    APP_VERSION is bumped whenever this file changes. The page re-reads the live copy and, if its version differs
    from the one running, shows a bar with a Reload button. Failures (offline etc.) are silent. */
-const APP_VERSION = '2026-12-02.2';
+const APP_VERSION = '2026-12-02.3';
 const UPDATE_CHECK_MS = 5 * 60 * 1000;
 let updateDismissedFor = null, updateChecking = false;
 function liveIndexUrl(){ return location.href.split('#')[0].split('?')[0]; }
@@ -2487,13 +2491,19 @@ function recordClue(ch, id){
 function stallFor(ch){ const st = funnelState().stall; st[ch.id] = st[ch.id] || { turns:0, nudges:0 }; return st[ch.id]; }
 const _reCache = {};
 function reOf(p){ if(!_reCache[p]){ try{ _reCache[p] = new RegExp(p, 'i'); }catch(e){ _reCache[p] = /(?!)/; } } return _reCache[p]; }
+function clueFoundAnywhere(id){
+  id = String(id || '').toLowerCase();
+  const f = funnelState().found;
+  return Object.keys(f).some(k => (f[k] || []).includes(id));
+}
 function activeRules(list, ch){
   const now = chapterIdxOf(ch.id);
-  return (list || []).filter(x => { const u = chapterIdxOf(x.until); return u >= 0 && now >= 0 && now < u; });
+  return (list || []).filter(x => { const u = chapterIdxOf(x.until); return u >= 0 && now >= 0 && now < u && !(x.untilClue && clueFoundAnywhere(x.untilClue)); });
 }
 function advRules(key){ try{ return getAdventure(STATE.adventureId)[key] || []; }catch(e){ return []; } }
 function findLeak(text, ch){
-  for(const x of activeRules(advRules('secrets'), ch)){ const m = String(text || '').match(reOf(x.pattern)); if(m) return { term: m[0], note: x.note }; }
+  const clean = String(text || '').replace(/\[(?:CLUE|CHAPTER_COMPLETE)[^\]]*\]/gi, '');
+  for(const x of activeRules(advRules('secrets'), ch)){ const m = clean.match(reOf(x.pattern)); if(m) return { term: m[0], note: x.note }; }
   return null;
 }
 function redactLeak(text, ch){
@@ -2511,11 +2521,17 @@ function redactLeak(text, ch){
   return out;
 }
 function lockedPlaceHit(playerText, ch){
-  for(const x of activeRules(advRules('lockedPlaces'), ch)){ if(reOf(x.pattern).test(String(playerText || ''))) return x; }
+  const now = chapterIdxOf(ch.id), ready = chapterClues(ch).length > 0 && cluesRemaining(ch).length === 0;
+  for(const x of activeRules(advRules('lockedPlaces'), ch)){
+    if(ready && chapterIdxOf(x.until) === now + 1) continue;   // the chapter is ready to close and this place opens next: let the hero move on
+    if(reOf(x.pattern).test(String(playerText || ''))) return x;
+  }
   return null;
 }
+function guideName(ch){ let g = ''; try{ g = getAdventure(STATE.adventureId).guide || ''; }catch(e){} return (ch && ch.guide) || g || 'Victor Cross'; }
 function funnelBlockText(chapter, playerText, level){
   let out = '';
+  const gd = guideName(chapter);
   const all = chapterClues(chapter), rem = cluesRemaining(chapter);
   if(all.length){
     const found = all.filter(c => !rem.includes(c));
@@ -2534,9 +2550,9 @@ function funnelBlockText(chapter, playerText, level){
   }
   if(level && rem.length){
     const c = rem[0];
-    if(level === 1) out += `\nVICTOR CROSS STEPS IN THIS TURN: the hero has been circling without progress. Cross reaches him (a call or message on the ORACLE line, or he speaks up if he is already in the scene) and, in his calm, precise way, steers the hero toward the next missing discovery: ${c.crossHint || c.text}. He points at who to talk to or where to look but does NOT hand over the discovery itself; the hero still has to act on it. Weave this into your narration of the player's action this turn and do not name anything the story has not revealed yet.`;
-    else if(level === 2) out += `\nVICTOR CROSS STEPS IN AGAIN: the hero is still stuck. Cross is now explicit about exactly who to see or what to check and what to ask: ${c.crossHint || c.text}. He still does not state the discovery itself. Weave this into your narration of the player's action this turn.`;
-    else out += `\nTHE STORY MUST MOVE THIS TURN: deliver this discovery now by the easiest believable route (Cross or an NPC can simply provide it): [${c.id}] ${c.text}. End your reply with [CLUE: ${c.id}].`;
+    if(level === 1) out += `\n${gd.toUpperCase()} STEPS IN THIS TURN: the hero has been circling without progress. ${gd} reaches him (or speaks up if already in the scene), in character and in their own manner, and steers the hero toward the next missing discovery: ${c.crossHint || c.text}. They point at who to talk to or where to look but do NOT hand over the discovery itself; the hero still has to act on it. Weave this into your narration of the player's action this turn and do not name anything the story has not revealed yet.`;
+    else if(level === 2) out += `\n${gd.toUpperCase()} STEPS IN AGAIN: the hero is still stuck. ${gd} is now explicit about exactly who to see or what to check and what to ask: ${c.crossHint || c.text}. They still do not state the discovery itself. Weave this into your narration of the player's action this turn.`;
+    else out += `\nTHE STORY MUST MOVE THIS TURN: deliver this discovery now by the easiest believable route (${gd} or an NPC can simply provide it): [${c.id}] ${c.text}. End your reply with [CLUE: ${c.id}].`;
   }
   return out;
 }
