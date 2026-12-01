@@ -318,9 +318,9 @@
   ],
   "secrets": [
     {
-      "pattern": "Pelham Bay",
+      "pattern": "Pelham",
       "until": "tlg6",
-      "note": "the hideout's neighborhood is not known yet"
+      "note": "the hideout's neighborhood is not known yet; the word Pelham cannot come up at all"
     },
     {
       "pattern": "\\bSectors?\\s+(?:[1-9]|One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\\b",
@@ -345,7 +345,7 @@
   ],
   "lockedPlaces": [
     {
-      "pattern": "pumping station|pelham bay|sectors?\\s*(?:4|four|5|five|6|six)\\b|pumping chambers?|(?:abandoned|old|disused|decommissioned)\\s+(?:municipal\\s+|transit\\s+)?(?:water\\s+)?tunnels?|waterfront\\s+tunnels?",
+      "pattern": "pumping station|pelham|sectors?\\s*(?:4|four|5|five|6|six)\\b|pumping chambers?|(?:abandoned|old|disused|decommissioned)\\s+(?:municipal\\s+|transit\\s+)?(?:water\\s+)?tunnels?|waterfront\\s+tunnels?",
       "until": "tlg6",
       "obstacle": "the records for that site are incomplete or sealed, a gate or hatch is locked and unmapped, a records request goes nowhere, or the lead turns out to be a different site"
     }
