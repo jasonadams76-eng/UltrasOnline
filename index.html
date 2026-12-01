@@ -408,6 +408,11 @@
   }
 
   /* ---- Ultras Hub ---- */
+  .ab-mail{ position:relative; background:transparent; border:2px solid rgba(255,255,255,0.55); color:#fff; border-radius:6px; padding:3px 7px; line-height:0; cursor:pointer; box-shadow:none; }
+  .ab-mail:hover{ background:rgba(255,255,255,0.18); }
+  .ab-mail svg{ width:18px; height:18px; display:block; }
+  .ab-mail .ab-dot{ display:none; position:absolute; top:-6px; right:-6px; width:11px; height:11px; border-radius:50%; background:#e02424; box-shadow:0 0 0 2px #fff; }
+  .ab-mail.has-new .ab-dot{ display:block; }
   .account-bar .ab-right{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
   .adv-open{ margin-top:10px; font-weight:700; }
   .speed-note{ font-size:0.8rem; opacity:0.85; margin:2px 0 6px; }
@@ -1704,9 +1709,10 @@ async function apiCall(method, path, body){
 function setSession(token, email, isAdmin){
   AUTH.token = token; AUTH.email = email; AUTH.isAdmin = !!isAdmin;
   lsSet(SESSION_KEY, token);
+  setTimeout(()=>{ if(typeof checkBoardUnread === 'function') checkBoardUnread(); }, 0);
 }
 function clearSession(){
-  AUTH.token = null; AUTH.email = null; AUTH.isAdmin = false; STATE.advancement = null; STATE.upgrades = null; applyUpgrades([]);
+  AUTH.token = null; AUTH.email = null; AUTH.isAdmin = false; STATE.boardAccess = false; STATE.boardUnread = false; STATE.boardUnreadTopic = null; STATE.advancement = null; STATE.upgrades = null; applyUpgrades([]);
   lsDel(SESSION_KEY);
 }
 async function restoreSession(){
@@ -1861,7 +1867,7 @@ const GEMINI_API_KEY = (window.ULTRAS_CONFIG && window.ULTRAS_CONFIG.geminiApiKe
 /* ---------- Update notice ----------
    APP_VERSION is bumped whenever this file changes. The page re-reads the live copy and, if its version differs
    from the one running, shows a bar with a Reload button. Failures (offline etc.) are silent. */
-const APP_VERSION = '2026-11-23.2';
+const APP_VERSION = '2026-12-01.1';
 const UPDATE_CHECK_MS = 5 * 60 * 1000;
 let updateDismissedFor = null, updateChecking = false;
 function liveIndexUrl(){ return location.href.split('#')[0].split('?')[0]; }
@@ -2528,10 +2534,15 @@ HERO'S CURRENT CONDITION (never state numbers or the word "Health" — reflect t
     let detail = "";
 
     try {
-      const err = await response.json();
-      detail = err.error?.message || JSON.stringify(err);
+      const raw = await response.text();   // read the body once; a second read throws "body stream already read"
+      try {
+        const err = JSON.parse(raw);
+        detail = err.error?.message || JSON.stringify(err);
+      } catch {
+        detail = raw;
+      }
     } catch {
-      detail = await response.text();
+      detail = "(no details)";
     }
 
     throw new Error(
@@ -3202,8 +3213,59 @@ function adventureLabel(id){
   const a = ADVENTURES.find(x=>x.id===id);
   return a ? a.title : id;
 }
+const MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function mailLabel(){ return STATE.boardUnread ? 'Message board: new messages' : 'Message board: no new messages'; }
+function mailButtonHtml(){
+  if(!STATE.boardAccess) return '';
+  return `<button id="btn-mail" class="ab-mail${STATE.boardUnread ? ' has-new' : ''}" type="button" aria-label="${mailLabel()}" title="${mailLabel()}">${MAIL_SVG}<span class="ab-dot"></span></button>`;
+}
+function paintMail(){
+  document.querySelectorAll('.ab-mail').forEach(b=>{
+    b.classList.toggle('has-new', !!STATE.boardUnread);
+    b.setAttribute('aria-label', mailLabel()); b.title = mailLabel();
+  });
+}
+// Called with the topic list from GET /api/board/topics (or null when the account has no board access).
+function setBoardUnread(topics){
+  const had = !!STATE.boardAccess;
+  if(!topics){ STATE.boardAccess = false; STATE.boardUnread = false; STATE.boardUnreadTopic = null; }
+  else{
+    const un = topics.filter(t => !t.archived && t.unread);
+    STATE.boardAccess = true; STATE.boardUnread = un.length > 0; STATE.boardUnreadTopic = un.length ? un[0].id : null;
+  }
+  if(had !== !!STATE.boardAccess){
+    // the button appears or disappears: swap it inside every account bar
+    document.querySelectorAll('.account-bar .ab-right').forEach(r=>{
+      const old = r.querySelector('#btn-mail'); if(old) old.remove();
+      if(STATE.boardAccess){ const tmp = document.createElement('span'); tmp.innerHTML = mailButtonHtml(); const btn = tmp.firstChild; const first = r.querySelector('#btn-nav-hub') || r.querySelector('#btn-logout'); r.insertBefore(btn, first); btn.onclick = openMailbox; }
+    });
+  }
+  paintMail();
+}
+async function checkBoardUnread(){
+  if(!AUTH.token){ setBoardUnread(null); return; }
+  try{
+    const tl = await apiCall('GET', '/api/board/topics');
+    setBoardUnread(Array.isArray(tl.topics) ? tl.topics : []);
+  }catch(e){
+    if(e && (e.status === 401 || e.status === 403 || e.status === 404)) setBoardUnread(null);   // not an official player (or signed out)
+    /* network trouble: keep what we last knew */
+  }
+}
+function openMailbox(){
+  const id = STATE.boardUnreadTopic;
+  STATE.boardScroll = true;
+  if(STATE.screen === 'HUB'){ loadBoard(id != null ? { topic: id } : {}); }
+  else{ if(id != null) lsSet(BOARD_TOPIC_KEY, String(id)); goHub(); }
+}
+const BOARD_POLL_MS = 60000;
+function startBoardWatch(){
+  checkBoardUnread();
+  setInterval(()=>{ if(document.visibilityState === 'visible') checkBoardUnread(); }, BOARD_POLL_MS);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'visible') checkBoardUnread(); });
+}
 function accountBar(extra){
-  return `<div class="account-bar"><span>Logged in as <b>${escapeHtml(AUTH.email||'')}</b>${AUTH.isAdmin?' (admin)':''}</span><span class="ab-right">${extra||''}${STATE.screen==='HUB' ? '' : '<button id="btn-nav-hub" class="secondary small">Ultras Hub</button>'}<button id="btn-logout" class="secondary small">Log out</button></span></div>`;
+  return `<div class="account-bar"><span>Logged in as <b>${escapeHtml(AUTH.email||'')}</b>${AUTH.isAdmin?' (admin)':''}</span><span class="ab-right">${extra||''}${mailButtonHtml()}${STATE.screen==='HUB' ? '' : '<button id="btn-nav-hub" class="secondary small">Ultras Hub</button>'}<button id="btn-logout" class="secondary small">Log out</button></span></div>`;
 }
 function goHub(){ STATE.busy = false; STATE.pendingAdvance = null; STATE.error = null; STATE.screen = 'HUB'; render(); window.scrollTo(0,0); }
 function wireAccountBar(){
@@ -3211,6 +3273,8 @@ function wireAccountBar(){
   if(b) b.onclick = ()=>doLogout();
   const h = document.getElementById('btn-nav-hub');
   if(h) h.onclick = ()=>goHub();
+  const m = document.getElementById('btn-mail');
+  if(m) m.onclick = openMailbox;
 }
 
 /* ---------- Login / sign up / password reset ---------- */
@@ -3440,9 +3504,10 @@ async function loadBoard(opts){
       const cur = topics.find(t => t.id === want); if(cur) cur.unread = false;
       lsSet(BOARD_TOPIC_KEY, String(want));
     }
+    setBoardUnread(topics);
     STATE.board = { topics, topic: want, posts, isGm: !!tl.is_gm, manage: !!prev.manage && !!tl.is_gm, error: null };
   }catch(e){
-    if(e && (e.status === 401 || e.status === 403 || e.status === 404)) STATE.board = null;
+    if(e && (e.status === 401 || e.status === 403 || e.status === 404)){ STATE.board = null; setBoardUnread(null); }
     else STATE.board = Object.assign({ topics: [], topic: null, posts: [], isGm: false, manage: false }, prev, { error: (e && e.message) || 'Could not load the board.' });
   }
   paintBoard();
@@ -3469,6 +3534,7 @@ function paintBoard(){
   if(!slot) return;
   if(!STATE.board){ slot.innerHTML = ''; return; }
   const b = STATE.board;
+  if(STATE.boardScroll){ STATE.boardScroll = false; setTimeout(()=>{ const s2 = document.getElementById('board-slot'); if(s2 && s2.scrollIntoView) s2.scrollIntoView({behavior:'smooth', block:'start'}); }, 50); }
   const active = b.topics.filter(t => !t.archived);
   const tabs = active.map(t => `<button class="board-tab${t.id === b.topic ? ' on' : ''}" data-topic="${t.id}" role="tab" aria-selected="${t.id === b.topic}">${escapeHtml(t.name)}${t.gm_only ? BOARD_LOCK_SVG : ''}${t.unread ? '<span class="board-dot" title="New messages" aria-label="New messages"></span>' : ''}</button>`).join('');
   const cur = active.find(t => t.id === b.topic);
@@ -5739,6 +5805,7 @@ function escapeHtml(str){
   await restoreSession();
   render();
   startUpdateWatch();
+  startBoardWatch();
 })();
 </script>
 </body>
