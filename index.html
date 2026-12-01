@@ -408,6 +408,10 @@
   }
 
   /* ---- Ultras Hub ---- */
+  .case-notes{ margin:0 0 10px; border:2px solid var(--ink); border-radius:8px; background:#fffbe6; padding:6px 10px; font-size:0.85rem; }
+  .case-notes summary{ cursor:pointer; font-weight:700; }
+  .case-notes ul{ margin:6px 0 2px 18px; padding:0; }
+  .case-notes .cn-empty{ margin-top:6px; opacity:0.75; }
   .ab-mail{ position:relative; background:transparent; border:2px solid rgba(255,255,255,0.55); color:#fff; border-radius:6px; padding:3px 7px; line-height:0; cursor:pointer; box-shadow:none; }
   .ab-mail:hover{ background:rgba(255,255,255,0.18); }
   .ab-mail svg{ width:18px; height:18px; display:block; }
@@ -538,6 +542,7 @@ const STATE = {
   heroDisrupt: 0,      // sonic disruption: 1 dazed, 2 badly dazed, 3 loses the next action
   transformed: false,  // Tungsten Titan: true while in tungsten form
   chapterRecaps: [],   // [{id,title,text}] what really happened in each finished chapter (canon for later chapters)
+  funnel: null,        // {found:{chapterId:[clueIds]}, stall:{chapterId:{turns,nudges}}}: story funnel progress
   chapterIntro: null,  // {chapterId,text}: bridge + (possibly adapted) opening shown at the top of the current chapter
   villainsSeen: [],    // 'adventure/chapter/villain' keys whose portrait card has already been shown
   atWorkshop: false,   // true once the story puts the hero in a workshop with tools
@@ -1591,15 +1596,25 @@ function validateAdventure(doc, fileName){
     if(!joinLines(ch.opening).trim()) bad(n + ' is missing "opening"');
     if(!joinLines(ch.gmInstructions).trim()) bad(n + ' is missing "gmInstructions"');
   });
+  const chIds = new Set(doc.chapters.map(c => c.id));
+  for(const list of [doc.secrets, doc.lockedPlaces]){
+    (Array.isArray(list) ? list : []).forEach((x, i) => {
+      try{ new RegExp(String(x && x.pattern || ''), 'i'); }catch(e){ bad('a "pattern" is not a valid expression: ' + (x && x.pattern)); }
+      if(x && x.until && !chIds.has(x.until)) bad('"until" names an unknown chapter id: ' + x.until);
+    });
+  }
   return {
     id: doc.id, title: doc.title, tagline: doc.tagline, blurb: doc.blurb,
     facts: doc.facts ? joinLines(doc.facts) : '',
+    secrets: (Array.isArray(doc.secrets) ? doc.secrets : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), note: String(x && x.note || '') })).filter(x => x.pattern && x.until),
+    lockedPlaces: (Array.isArray(doc.lockedPlaces) ? doc.lockedPlaces : []).map(x => ({ pattern: String(x && x.pattern || ''), until: String(x && x.until || ''), obstacle: joinLines(x && x.obstacle) })).filter(x => x.pattern && x.until),
     chapters: doc.chapters.map(ch => ({
       id: ch.id, title: ch.title, eyebrow: ch.eyebrow,
       opening: joinLines(ch.opening), gmInstructions: joinLines(ch.gmInstructions),
       notYet: ch.notYet ? joinLines(ch.notYet) : '',
       imagePrompt: ch.imagePrompt ? String(ch.imagePrompt) : '',
       escalations: (Array.isArray(ch.escalations) ? ch.escalations : []).map(e => ({ after: Math.floor(Number(e && e.after)), text: joinLines(e && e.text).trim() })).filter(e => e.after >= 1 && e.text),
+      clues: (Array.isArray(ch.clues) ? ch.clues : []).map(c => ({ id: String(c && c.id || '').toLowerCase(), title: String(c && c.title || ''), text: joinLines(c && c.text), crossHint: joinLines(c && c.crossHint) })).filter(c => /^[a-z0-9_]+$/.test(c.id) && c.title && c.text),
       hoursBefore: (ch.hoursBefore != null && isFinite(Number(ch.hoursBefore)) && Number(ch.hoursBefore) >= 0) ? Number(ch.hoursBefore) : null
     }))
   };
@@ -1878,7 +1893,7 @@ const GEMINI_API_KEY = (window.ULTRAS_CONFIG && window.ULTRAS_CONFIG.geminiApiKe
 /* ---------- Update notice ----------
    APP_VERSION is bumped whenever this file changes. The page re-reads the live copy and, if its version differs
    from the one running, shows a bar with a Reload button. Failures (offline etc.) are silent. */
-const APP_VERSION = '2026-12-02.1';
+const APP_VERSION = '2026-12-02.2';
 const UPDATE_CHECK_MS = 5 * 60 * 1000;
 let updateDismissedFor = null, updateChecking = false;
 function liveIndexUrl(){ return location.href.split('#')[0].split('?')[0]; }
@@ -2258,7 +2273,7 @@ function ensureKarmaReview(){
     STATE.karmaReview = result;
     STATE.karmaReviewStatus = 'done';
     pushKarma(hero.id, STATE.adventureId, result, STATE.fullLog);
-    saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, karmaReview: result}).catch(()=>{});
+    saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, funnel: STATE.funnel || null, karmaReview: result}).catch(()=>{});
     render();
   }).catch(()=>{
     STATE.karmaReviewStatus = 'error';
@@ -2445,6 +2460,98 @@ function chapterBoundaryText(chapter){
   if(chapter.notYet) out += `\nDO NOT RESOLVE IN THIS CHAPTER (these belong to later chapters; the player may work toward them but they must not happen yet): ${chapter.notYet}`;
   if(later.length) out += `\nLATER CHAPTERS (hidden, for your awareness only; never play them out or reveal them early): ${later.map(c => c.title).join('; ')}.`;
   return out;
+}
+/* ---------- Story funnel ----------
+   Optional per-adventure rules that keep the player on the path of the story:
+   chapter "clues" (discoveries required before a chapter can end), adventure
+   "secrets" (words no one may say before a given chapter), "lockedPlaces"
+   (destinations the hero cannot reach yet), and a stall rule where Victor
+   Cross steers a stuck hero. All optional; adventures without them play as before. */
+const STALL_TURNS = 8;
+function funnelState(){
+  if(!STATE.funnel || typeof STATE.funnel !== 'object') STATE.funnel = { found:{}, stall:{} };
+  if(!STATE.funnel.found) STATE.funnel.found = {};
+  if(!STATE.funnel.stall) STATE.funnel.stall = {};
+  return STATE.funnel;
+}
+function chapterIdxOf(id){ try{ return currentAdventureChapters().findIndex(c => c.id === id); }catch(e){ return -1; } }
+function chapterClues(ch){ return (ch && ch.clues) || []; }
+function cluesRemaining(ch){ const f = funnelState().found[ch.id] || []; return chapterClues(ch).filter(c => !f.includes(c.id)); }
+function recordClue(ch, id){
+  id = String(id || '').toLowerCase();
+  if(!chapterClues(ch).some(c => c.id === id)) return false;
+  const f = funnelState().found; f[ch.id] = f[ch.id] || [];
+  if(f[ch.id].includes(id)) return false;
+  f[ch.id].push(id); return true;
+}
+function stallFor(ch){ const st = funnelState().stall; st[ch.id] = st[ch.id] || { turns:0, nudges:0 }; return st[ch.id]; }
+const _reCache = {};
+function reOf(p){ if(!_reCache[p]){ try{ _reCache[p] = new RegExp(p, 'i'); }catch(e){ _reCache[p] = /(?!)/; } } return _reCache[p]; }
+function activeRules(list, ch){
+  const now = chapterIdxOf(ch.id);
+  return (list || []).filter(x => { const u = chapterIdxOf(x.until); return u >= 0 && now >= 0 && now < u; });
+}
+function advRules(key){ try{ return getAdventure(STATE.adventureId)[key] || []; }catch(e){ return []; } }
+function findLeak(text, ch){
+  for(const x of activeRules(advRules('secrets'), ch)){ const m = String(text || '').match(reOf(x.pattern)); if(m) return { term: m[0], note: x.note }; }
+  return null;
+}
+function redactLeak(text, ch){
+  const rules = activeRules(advRules('secrets'), ch);
+  if(!rules.length) return text;
+  const hit = sentence => rules.some(x => reOf(x.pattern).test(sentence));
+  const paras = String(text || '').split('\n').map(line => {
+    if(/^\s*\[[A-Z_]+(?::[^\]]*)?\]\s*$/.test(line)) return line;   // control tags stay
+    const sens = line.split(/(?<=[.!?…”"])\s+/);
+    if(/["“”]/.test(line) && sens.some(hit)) return '';   // a leak inside dialogue: drop the whole paragraph rather than leave broken quotes
+    return sens.filter(sn => !hit(sn)).join(' ');
+  });
+  let out = paras.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  if(!out.replace(/\[[A-Z_]+(?::[^\]]*)?\]/g, '').trim()) out = 'Nobody here can say for certain. The records are incomplete, and the trail does not go that far yet.';
+  return out;
+}
+function lockedPlaceHit(playerText, ch){
+  for(const x of activeRules(advRules('lockedPlaces'), ch)){ if(reOf(x.pattern).test(String(playerText || ''))) return x; }
+  return null;
+}
+function funnelBlockText(chapter, playerText, level){
+  let out = '';
+  const all = chapterClues(chapter), rem = cluesRemaining(chapter);
+  if(all.length){
+    const found = all.filter(c => !rem.includes(c));
+    if(rem.length){
+      out += `\nREQUIRED DISCOVERIES FOR THIS CHAPTER. The chapter cannot end until the hero has learned every one of these. STILL MISSING: ${rem.map(c => `[${c.id}] ${c.text}`).join(' || ')}.${found.length ? ' ALREADY LEARNED (do not repeat them as news): ' + found.map(c => c.title).join('; ') + '.' : ''} Reveal at most ONE missing discovery per reply, and only when the player's action genuinely earns it (asking the right person, a good search, a successful roll). The moment you actually reveal one, end your reply with its tag on its own line, exactly like [CLUE: ${rem[0].id}]. Never reveal a discovery that is not in the missing list, never skip ahead of this chapter's material, and do not end the chapter while any is missing.`;
+    }else{
+      out += `\nEvery required discovery for this chapter has now been learned. Close the chapter out when it fits, following the chapter's own completion rule.`;
+    }
+  }
+  if(!STATE.combat){
+    const lp = lockedPlaceHit(playerText, chapter);
+    if(lp){
+      const next = rem[0];
+      out += `\nFUNNEL, THIS TURN ONLY: the hero is trying to reach or search a place he cannot get to yet. He does NOT arrive and learns nothing new about it. Stage a specific, believable in-fiction obstacle${lp.obstacle ? ' (for example: ' + lp.obstacle + ')' : ''}, and make that obstacle point him back onto the story's path${next ? ': toward ' + (next.crossHint || next.text) : ''}. Do not simply refuse; do not let him skip ahead.`;
+    }
+  }
+  if(level && rem.length){
+    const c = rem[0];
+    if(level === 1) out += `\nVICTOR CROSS STEPS IN THIS TURN: the hero has been circling without progress. Cross reaches him (a call or message on the ORACLE line, or he speaks up if he is already in the scene) and, in his calm, precise way, steers the hero toward the next missing discovery: ${c.crossHint || c.text}. He points at who to talk to or where to look but does NOT hand over the discovery itself; the hero still has to act on it. Weave this into your narration of the player's action this turn and do not name anything the story has not revealed yet.`;
+    else if(level === 2) out += `\nVICTOR CROSS STEPS IN AGAIN: the hero is still stuck. Cross is now explicit about exactly who to see or what to check and what to ask: ${c.crossHint || c.text}. He still does not state the discovery itself. Weave this into your narration of the player's action this turn.`;
+    else out += `\nTHE STORY MUST MOVE THIS TURN: deliver this discovery now by the easiest believable route (Cross or an NPC can simply provide it): [${c.id}] ${c.text}. End your reply with [CLUE: ${c.id}].`;
+  }
+  return out;
+}
+function funnelNotes(){
+  const f = funnelState().found, out = [];
+  let chs = []; try{ chs = currentAdventureChapters(); }catch(e){}
+  for(const ch of chs){ for(const c of chapterClues(ch)){ if((f[ch.id] || []).includes(c.id)) out.push({ chapter: ch.title, title: c.title }); } }
+  return out;
+}
+function caseNotesHtml(chapter){
+  const total = chapterClues(chapter).length;
+  if(!total) return '';
+  const notes = funnelNotes();
+  const here = (funnelState().found[chapter.id] || []).length;
+  return `<details class="case-notes"><summary>Case notes: ${here} of ${total} leads found in this chapter</summary>${notes.length ? '<ul>' + notes.map(n => `<li><b>${escapeHtml(n.chapter)}:</b> ${escapeHtml(n.title)}</li>`).join('') + '</ul>' : '<div class="cn-empty">Nothing yet. Ask questions, visit scenes, and follow what you find.</div>'}</details>`;
 }
 async function callGM(hero, chapter, log, newPlayerLine, mechanics, healthContext, extraBlock) {
 
@@ -4498,6 +4605,7 @@ function applySavedGame(hero, saved){
   STATE.armorLost = Number(saved.armorLost) || 0; STATE.armorAreas = (saved.armorAreas && typeof saved.armorAreas === 'object') ? saved.armorAreas : {}; STATE.heroDisrupt = 0; STATE.transformed = !!saved.transformed; STATE.atWorkshop = !!saved.atWorkshop; STATE.villainsSeen = Array.isArray(saved.villainsSeen) ? saved.villainsSeen.slice(0,200) : [];
   STATE.chapterRecaps = Array.isArray(saved.chapterRecaps) ? saved.chapterRecaps.filter(r => r && r.text) : [];
   STATE.chapterIntro = (saved.chapterIntro && saved.chapterIntro.text) ? saved.chapterIntro : null;
+  STATE.funnel = (saved.funnel && typeof saved.funnel === 'object') ? saved.funnel : null;
   STATE.karmaReview = saved.karmaReview || null;
   STATE.karmaReviewStatus = saved.karmaReview ? 'done' : null;
 }
@@ -4617,11 +4725,11 @@ function renderAdventureSelect(){
       STATE.secondWindUsed = false;
       STATE.combat = null; STATE.checkPrompts = []; STATE.heroStunned = false;
       STATE.armorLost = 0; STATE.armorAreas = {}; STATE.heroDisrupt = 0; STATE.transformed = false; STATE.atWorkshop = false; STATE.villainsSeen = [];
-      STATE.chapterRecaps = []; STATE.chapterIntro = null;
+      STATE.chapterRecaps = []; STATE.chapterIntro = null; STATE.funnel = null;
       STATE.karmaReview = null;
       STATE.karmaReviewStatus = null;
       STATE.screen='PLAY';
-      await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
+      await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, funnel: STATE.funnel || null});
       render();
     };
   });
@@ -4804,7 +4912,7 @@ function startBusy(text){ BUSY.since = Date.now(); BUSY.base = text || ''; BUSY.
 function stopBusy(){ clearInterval(BUSY.timer); BUSY.timer = null; BUSY.note = ''; }
 function setBusyStage(text){ BUSY.base = text; BUSY.note = ''; busyPaint(); }
 function setBusyNote(text){ BUSY.note = text || ''; busyPaint(); }
-const TURN_STATE_KEYS = ['log','fullLog','currentHealth','currentKarma','enemies','secondWindUsed','combat','checkPrompts','armorLost','armorAreas','transformed','atWorkshop','villainsSeen','rollAudit','heroStunned','heroDisrupt','pendingAdvance'];
+const TURN_STATE_KEYS = ['funnel','log','fullLog','currentHealth','currentKarma','enemies','secondWindUsed','combat','checkPrompts','armorLost','armorAreas','transformed','atWorkshop','villainsSeen','rollAudit','heroStunned','heroDisrupt','pendingAdvance'];
 function takeTurnSnapshot(){
   const snap = {};
   TURN_STATE_KEYS.forEach(k => { try{ snap[k] = JSON.parse(JSON.stringify(STATE[k] === undefined ? null : STATE[k])); }catch(e){ snap[k] = STATE[k]; } });
@@ -4942,6 +5050,7 @@ function renderPlay(){
         </div>
       </div>
 
+      ${isFinished ? '' : caseNotesHtml(chapter)}
       <div class="log" id="log">
         ${isFinished ? '' : `
         <div class="entry gm">
@@ -5079,8 +5188,8 @@ async function advanceChapter(){
       recap = tail ? 'The last events of the chapter: ' + tail : '';
     }
     if(recap) (STATE.chapterRecaps = STATE.chapterRecaps || []).push({ id: completedChapter.id, title: completedChapter.title, text: recap });
-    const bridge = (tr && tr.bridge) || '';
-    const openingText = (tr && tr.diverged && tr.opening) ? tr.opening : nextChapter.opening;
+    const bridge = (tr && tr.bridge) ? redactLeak(tr.bridge, nextChapter) : '';
+    const openingText = (tr && tr.diverged && tr.opening) ? redactLeak(tr.opening, nextChapter) : nextChapter.opening;
     STATE.chapterIntro = { chapterId: nextChapter.id, text: (bridge ? bridge + '\n\n' : '') + openingText };
     if(bridge) pushFullLog('gm', bridge, null);
     pushFullLog('gm', openingText, null);
@@ -5091,7 +5200,7 @@ async function advanceChapter(){
     if(armNote){ STATE.log.push({who:'gm', text:armNote, mechanics:null}); pushFullLog('gm', armNote, null); }
   }
   try{
-    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
+    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, funnel: STATE.funnel || null});
   }catch(e){ /* saving is best-effort */ }
   render();
 }
@@ -5685,11 +5794,50 @@ async function submitAction(opts){
 
     const healthPct = STATE.currentHealth / maxHealth(hero);
     const healthContext = healthPct <= 0.25 ? 'Badly hurt, running on fumes.' : healthPct <= 0.5 ? 'Taken real damage, feeling it.' : null;
+    // Story funnel: required discoveries, locked places and the stall rule (Victor Cross steers a stuck hero).
+    let funnelLevel = 0;
+    if(!STATE.combat && cluesRemaining(chapter).length){
+      const st0 = stallFor(chapter); st0.turns++;
+      if(st0.turns >= STALL_TURNS) funnelLevel = st0.nudges + 1;
+    }
+    extraBlock += funnelBlockText(chapter, text, funnelLevel);
     setBusyStage('The Game Master is writing the scene…');
-    const reply = await callGM(hero, chapter, STATE.log.slice(0,-1), text, mechanics, healthContext, extraBlock);
+    let reply = await callGM(hero, chapter, STATE.log.slice(0,-1), text, mechanics, healthContext, extraBlock);
+    {
+      // Check the draft against the story's rules; ask for one rewrite, then cut what still breaks them.
+      const forcedId = (funnelLevel >= 3 && cluesRemaining(chapter)[0]) ? cluesRemaining(chapter)[0].id : null;
+      const problemsOf = r => {
+        const probs = [];
+        const leak = findLeak(r, chapter);
+        if(leak) probs.push(`Your draft said "${leak.term}", which the hero and everyone around him cannot know yet${leak.note ? ' (' + leak.note + ')' : ''}. The people here honestly do not know it. Rewrite the reply without it and steer the hero toward the story's next lead instead.`);
+        const tags = [...String(r).matchAll(/\[CLUE:\s*([a-z0-9_]+)\]/gi)].map(m => m[1].toLowerCase());
+        if(forcedId) tags.push(forcedId);
+        const stillMissing = cluesRemaining(chapter).filter(c => !tags.includes(c.id));
+        if(/\[CHAPTER_COMPLETE\]/.test(r) && chapterClues(chapter).length && stillMissing.length) probs.push(`The chapter is NOT finished: the hero still has not learned: ${stillMissing.map(c => c.text).join(' || ')}. Rewrite the reply with no closing beat and no [CHAPTER_COMPLETE]; end on something the player can act on.`);
+        return probs;
+      };
+      const probs = problemsOf(reply);
+      if(probs.length){
+        setBusyStage('Keeping the story on its path…');
+        try{ reply = await callGM(hero, chapter, STATE.log.slice(0,-1), text, mechanics, healthContext, extraBlock + '\nCORRECTION REQUIRED: ' + probs.join(' ')); }catch(e){ /* keep the first draft and clean it below */ }
+        if(findLeak(reply, chapter)) reply = redactLeak(reply, chapter);
+        if(problemsOf(reply).some(p => /NOT finished/.test(p))) reply = reply.replace(/\[CHAPTER_COMPLETE\]/g, '');
+      }
+    }
     narrated = true;
     setBusyStage('Recording the scene…');
     let cleaned = reply;
+    {
+      let newClue = false;
+      for(const m of [...cleaned.matchAll(/\[CLUE:\s*([a-z0-9_]+)\]/gi)]) if(recordClue(chapter, m[1])) newClue = true;
+      if(funnelLevel >= 3 && !newClue){ const c0 = cluesRemaining(chapter)[0]; if(c0 && recordClue(chapter, c0.id)) newClue = true; }
+      cleaned = cleaned.replace(/\[CLUE:[^\]]*\]/gi, '').trim();
+      if(chapterClues(chapter).length){
+        const st1 = stallFor(chapter);
+        if(newClue){ st1.turns = 0; st1.nudges = 0; }
+        else if(funnelLevel){ st1.turns = 0; st1.nudges++; }
+      }
+    }
     const timeSeconds = repairSeconds ? 0 : parseTimeTag(cleaned);
     cleaned = cleaned.replace(/\[TIME:[^\]]*\]/gi, '').trim();
     if(/\[WORKSHOP\]/i.test(cleaned)) STATE.atWorkshop = true;
@@ -5708,10 +5856,11 @@ async function submitAction(opts){
     if(cleaned.includes('[CHAPTER_COMPLETE]')){
       complete = true;
       cleaned = cleaned.replace('[CHAPTER_COMPLETE]','').trim();
+      if(chapterClues(chapter).length && cluesRemaining(chapter).length) complete = false;   // the chapter cannot end while a required discovery is missing
     }
     if(!cleaned){
       // The reply was only control tags. Never log a blank line: ask once more, then fall back.
-      try{ cleaned = String(await callGM(hero, chapter, STATE.log.slice(0,-1), text, mechanics, healthContext, extraBlock) || '').replace(/\[(?:TIME:[^\]]*|WORKSHOP|STAND_DOWN|CHAPTER_COMPLETE|COMBAT(?::\s*(?:HERO|FOES))?)\]/gi, '').trim(); }catch(e){ cleaned = ''; }
+      try{ cleaned = String(await callGM(hero, chapter, STATE.log.slice(0,-1), text, mechanics, healthContext, extraBlock) || '').replace(/\[(?:TIME:[^\]]*|WORKSHOP|STAND_DOWN|CHAPTER_COMPLETE|CLUE:[^\]]*|COMBAT(?::\s*(?:HERO|FOES))?)\]/gi, '').trim(); }catch(e){ cleaned = ''; }
       if(!cleaned) cleaned = wantsCombatTag ? 'The moment breaks: everyone has noticed everyone, and the fight is on.' : 'The scene holds for a breath, waiting on your next move.';
     }
     const rollLines = cr ? foeRollLines(cr) : soloRolls;
@@ -5781,7 +5930,7 @@ async function submitAction(opts){
       STATE.pendingAdvance = next ? next.id : 'FINISHED';
     }
 
-    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: STATE.pendingAdvance, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
+    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: STATE.pendingAdvance, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, funnel: STATE.funnel || null});
   }catch(e){
     console.warn('Turn failed:', e && e.message);
     if(narrated){

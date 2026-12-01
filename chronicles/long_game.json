@@ -24,7 +24,27 @@
         "TONE: Low-key urban investigation. The crimes should feel small enough to be overlooked, with the odd precision of the stolen-item lists providing the first hint that something more deliberate is happening."
       ],
       "imagePrompt": "A commercial electrical supply warehouse in Queens after a nighttime break-in, a padlock cut from a service door, shelves with conspicuous gaps where copper cable spools and industrial batteries were stored, a police officer taking notes, grounded cinematic superhero comic-book realism, no text.",
-      "notYet": "The thief is NOT identified and no superhuman element is shown. Do not mention the prison riot or escape, Copperhead, the pumping station, the municipal depot break-in or the security-contractor burglary, and do not reveal what the stolen equipment is for. No ORACLE suspect list or dossier, no named location for the thieves' base (no tunnels, waterfront or any site), and no witness remark about unusual eyes or movement: ORACLE only notes that the stolen items form a pattern."
+      "notYet": "The thief is NOT identified and no superhuman element is shown. Do not mention the prison riot or escape, Copperhead, the pumping station, the municipal depot break-in or the security-contractor burglary, and do not reveal what the stolen equipment is for. No ORACLE suspect list or dossier, no named location for the thieves' base (no tunnels, waterfront or any site), and no witness remark about unusual eyes or movement: ORACLE only notes that the stolen items form a pattern.",
+      "clues": [
+        {
+          "id": "tlg1_practical",
+          "title": "The stolen items are practical equipment, not resale valuables.",
+          "text": "The hero learns, from a crime scene owner or worker, a police report or an ORACLE comparison, that what was taken is working equipment (power, pumping, lighting) and not valuables chosen for resale.",
+          "crossHint": "ORACLE flagged these reports for WHAT was taken, not its value; suggest visiting one of the scenes (such as the Brooklyn contractor's yard) or comparing the three lists side by side."
+        },
+        {
+          "id": "tlg1_witness",
+          "title": "A witness saw a quiet intruder who knew exactly what to take.",
+          "text": "A witness at one site recalls a quiet intruder who seemed to know exactly what to take, but cannot give a reliable description (an ordinary-looking person; nothing unusual).",
+          "crossHint": "Someone at the Brooklyn yard or one of the other sites may have seen the intruder; suggest speaking with the people who were on site."
+        },
+        {
+          "id": "tlg1_pattern",
+          "title": "The three thefts look connected by the choice of equipment.",
+          "text": "The hero recognizes, on his own or with ORACLE, that the three thefts are connected by what was selected: a kit for power, water movement and lighting. No location, suspect or purpose is named.",
+          "crossHint": "put the three inventories side by side (power, pumps, lights) and ask what a single buyer would want them for."
+        }
+      ]
     },
     {
       "id": "tlg2",
@@ -45,7 +65,27 @@
         "TONE: A patient detective story. The pattern is becoming clear, but the actual objective remains hidden."
       ],
       "imagePrompt": "An aging municipal maintenance depot in the Bronx, open equipment lockers and a desk scattered with old utility plans, a city employee pointing out missing keys to a costumed superhero, fluorescent industrial lighting, realistic cinematic comic-book concept art, no text.",
-      "notYet": "The footage is obstructed and must not reveal who the intruder is. Do not mention the prison escape, Copperhead, the contractor burglary or the pumping station as a confirmed target. The utility plans only point at old municipal service corridors. Do NOT name Pelham Bay, Sectors Four to Six, auxiliary pumping chambers or any specific tunnel or site, even if the player asks exactly where the keys lead: Elena Ruiz and ORACLE can only say the keys open assorted doors at several city sites and that the plans cover old service corridors in general, and the door numbers were never logged. A guided lead to one precise place is for a later chapter."
+      "notYet": "The footage is obstructed and must not reveal who the intruder is. Do not mention the prison escape, Copperhead, the contractor burglary or the pumping station as a confirmed target. The utility plans only point at old municipal service corridors. Do NOT name Pelham Bay, Sectors Four to Six, auxiliary pumping chambers or any specific tunnel or site, even if the player asks exactly where the keys lead: Elena Ruiz and ORACLE can only say the keys open assorted doors at several city sites and that the plans cover old service corridors in general, and the door numbers were never logged. A guided lead to one precise place is for a later chapter.",
+      "clues": [
+        {
+          "id": "tlg2_plans",
+          "title": "The stolen utility plans cover older service corridors and pumping infrastructure in general.",
+          "text": "At the Bronx depot, Elena Ruiz explains that the stolen plans are old, red-inked, and show older municipal service corridors and pumping infrastructure city-wide; the hero obtains a copy or description. No specific site is named.",
+          "crossHint": "the Bronx depot manager, Elena Ruiz, knows what the stolen plans show; suggest visiting her."
+        },
+        {
+          "id": "tlg2_keys",
+          "title": "The stolen keys are not master keys; they open particular doors at several sites.",
+          "text": "Elena explains the keys open particular maintenance doors and equipment enclosures, scattered across several city sites, and that their door numbers were never logged.",
+          "crossHint": "ask Elena Ruiz which doors the stolen keys open."
+        },
+        {
+          "id": "tlg2_purpose",
+          "title": "Together the gear adds up to a hidden site with pumps, water control, backup power and lighting.",
+          "text": "Through a successful Reason or Intuition FEAT, ORACLE's analysis, or the optional informant Frankie Vega, the hero understands the equipment could support a concealed site with pumps, controllable water levels, backup power, lighting and monitored access. The final location is NOT named.",
+          "crossHint": "step back and ask what all of these items add up to; ORACLE's analysts, or a street source like Frankie Vega, can help."
+        }
+      ]
     },
     {
       "id": "tlg3",
@@ -66,7 +106,27 @@
         "TONE: The investigation tightens. The hero is getting closer, but each answer opens another question."
       ],
       "imagePrompt": "A small security equipment contractor's showroom after a break-in, empty mounting racks where cameras and motion sensors were displayed, a technician examining a damaged alarm panel while a superhero studies the scene, New York industrial district at dusk, cinematic comic-book realism, no text.",
-      "notYet": "The pumping station is only ONE plausible destination among two or three candidates and is not confirmed. The fleeing figure stays unidentified. Do not reveal the prison escape, Copperhead or the watcher, and do not enter the pumping station. Do not hand the hero a Pelham Bay hatch, a Sector number or a path inside the station."
+      "notYet": "The pumping station is only ONE plausible destination among two or three candidates and is not confirmed. The fleeing figure stays unidentified. Do not reveal the prison escape, Copperhead or the watcher, and do not enter the pumping station. Do not hand the hero a Pelham Bay hatch, a Sector number or a path inside the station.",
+      "clues": [
+        {
+          "id": "tlg3_security",
+          "title": "The stolen security gear belongs to the same operation: a crude warning system.",
+          "text": "At the security contractor, technician Malik Grant explains the missing cameras, sensors and monitors are basic but reliable, enough to watch entrances and track movement.",
+          "crossHint": "visit the security contractor that was just burgled and talk to technician Malik Grant."
+        },
+        {
+          "id": "tlg3_sites",
+          "title": "A few abandoned city sites fit the equipment, with an old pumping station the best fit so far.",
+          "text": "By comparing the plans with city records the hero identifies two or three abandoned municipal sites that fit the profile; a decommissioned pumping station is the best fit but is NOT confirmed.",
+          "crossHint": "lay the utility plans over city records, or ask ORACLE to list abandoned municipal sites that fit the equipment."
+        },
+        {
+          "id": "tlg3_watch",
+          "title": "The security gear is meant to watch one of those sites.",
+          "text": "The hero understands the stolen security equipment is intended to monitor one of the candidate sites.",
+          "crossHint": "think about what cameras and motion sensors are for, and which of the candidate sites they would protect."
+        }
+      ]
     },
     {
       "id": "tlg4",
@@ -87,7 +147,21 @@
         "TONE: A subtle turn toward personal stakes. The prison escape is an unsettling parallel, not yet an answer."
       ],
       "imagePrompt": "A maximum-security prison corridor in upstate New York after a riot, overturned security cart, damaged reinforced cell door with transparent wall panels, emergency strobes reflecting off concrete, guards securing the area, a small open maintenance hatch visible in the background, cinematic comic-book realism, no text.",
-      "notYet": "ORACLE reports an unidentified escaped inmate but the hero is NOT told which inmate, and does not learn it is Copperhead. Do not link the escapee to the thefts as fact, do not show the watcher, and do not enter the pumping station."
+      "notYet": "ORACLE reports an unidentified escaped inmate but the hero is NOT told which inmate, and does not learn it is Copperhead. Do not link the escapee to the thefts as fact, do not show the watcher, and do not enter the pumping station.",
+      "clues": [
+        {
+          "id": "tlg4_escape",
+          "title": "A riot at the super-criminal prison let one enhanced inmate escape.",
+          "text": "ORACLE reports the riot, that the inmate's nullifying restraint was defeated in the chaos, and that records and cameras were damaged. The escapee is NOT identified.",
+          "crossHint": "Cross has a report from the upstate prison he wants the hero to see; suggest asking ORACLE about recent incidents."
+        },
+        {
+          "id": "tlg4_unproven",
+          "title": "The escapee left by a route too small for an adult, but nothing links him to the thefts.",
+          "text": "The hero learns the escape route was too small for an ordinary adult and that the inmate could change physical form, but no one can name the inmate or prove any link to the thefts.",
+          "crossHint": "ask ORACLE how the inmate got out and whether anything ties the escape to the thefts."
+        }
+      ]
     },
     {
       "id": "tlg5",
@@ -105,7 +179,21 @@
         "TONE: Paranoia and counter-surveillance. The hero is no longer simply following a trail; someone is paying attention to every move."
       ],
       "imagePrompt": "A rainy New York street at night, a dark unmarked sedan parked across from a fenced utility entrance, a shadowed figure visible behind the windshield watching a distant costumed hero, reflections of streetlights on wet pavement, cinematic noir comic-book art, no text.",
-      "notYet": "Someone is watching the investigation, but the watcher's identity is not revealed or hinted at (Copperhead is revealed in chapter seven). The hero may be nudged toward one candidate site, but it must not be a direct invitation. Do not stage the pumping-station reconnaissance or any fight."
+      "notYet": "Someone is watching the investigation, but the watcher's identity is not revealed or hinted at (Copperhead is revealed in chapter seven). The hero may be nudged toward one candidate site, but it must not be a direct invitation. Do not stage the pumping-station reconnaissance or any fight.",
+      "clues": [
+        {
+          "id": "tlg5_watched",
+          "title": "Someone is watching the investigation.",
+          "text": "The hero gathers evidence (a stake-out, traffic cameras, witnesses, or his own senses) that someone is watching his movements, and that the thefts are still one preparation effort.",
+          "crossHint": "your last stops may share an observer; suggest staking out a scene or checking traffic cameras."
+        },
+        {
+          "id": "tlg5_lead",
+          "title": "A planted clue suggests one of the candidate sites deserves a closer look.",
+          "text": "The hero finds a small, deliberately planted clue that one candidate site, the old pumping station, deserves closer attention. It is not a direct invitation and does not reveal the trap.",
+          "crossHint": "revisit the list of candidate sites; one of them has had unusual activity."
+        }
+      ]
     },
     {
       "id": "tlg6",
@@ -126,7 +214,21 @@
         "TONE: Atmospheric suspense. The underground setting should feel vast, damp, and hostile, with the sense that the hero is entering someone else's carefully arranged territory."
       ],
       "imagePrompt": "An enormous abandoned municipal pumping station beneath New York City, concrete water reservoir, rusted pipes, narrow metal catwalks suspended above dark water, recently installed work lights and cables contrasting with old machinery, deep shadows and damp atmospheric haze, cinematic superhero comic-book realism, no people, no text.",
-      "notYet": "This is reconnaissance only. Do not reveal Copperhead, trigger the ambush, start the final fight or use his full transformations. The station is quiet and prepared, with at most one or two hazards. No one is captured and the trap is not sprung."
+      "notYet": "This is reconnaissance only. Do not reveal Copperhead, trigger the ambush, start the final fight or use his full transformations. The station is quiet and prepared, with at most one or two hazards. No one is captured and the trap is not sprung.",
+      "clues": [
+        {
+          "id": "tlg6_prepared",
+          "title": "The old station shows fresh signs of preparation.",
+          "text": "From the exterior and accessible service areas the hero finds fresh tool marks on a service door, new electrical cabling, recent cameras, hoses, work lights and signs that water levels were altered.",
+          "crossHint": "scout the outside and the accessible service areas of the station and look for what is new."
+        },
+        {
+          "id": "tlg6_occupied",
+          "title": "The station is occupied and its approaches are watched.",
+          "text": "The hero confirms the station is occupied and that its occupant has studied the access routes and can monitor approaches, giving a reason to go inside.",
+          "crossHint": "look for who is using the station and how the approaches are covered."
+        }
+      ]
     },
     {
       "id": "tlg7",
@@ -213,5 +315,39 @@
     "Before chapter nine Copperhead can never be captured, knocked out for good or killed. If the hero ever meets him early and beats him, he slips away at the last moment through any narrow gap, drain or grate (small snake form), leaving the hero with at most a small clue and no proof of where he went. Until chapter seven nobody, not even ORACLE, can name him as the culprit.",
     "The hideout is a decommissioned municipal pumping station beneath the older part of the city. Before the chapter that reveals it, nobody (not ORACLE, not witnesses, not city staff, not hired helpers) can name it or give a Pelham Bay hatch, a Sector number or a specific pumping chamber. When the player asks pointed questions, NPCs honestly do not know: records are missing, plans are partial and decades out of date, and ORACLE's analysis only narrows things to broad possibilities.",
     "ORACLE never produces a suspect list, dossier or named suspect for the thefts before chapter seven. Witnesses never report yellow eyes, odd swaying movement or anything superhuman before chapter three."
+  ],
+  "secrets": [
+    {
+      "pattern": "Pelham Bay",
+      "until": "tlg6",
+      "note": "the hideout's neighborhood is not known yet"
+    },
+    {
+      "pattern": "\\bSectors?\\s+(?:[1-9]|One|Two|Three|Four|Five|Six|Seven|Eight|Nine)\\b",
+      "until": "tlg6",
+      "note": "no sector or hatch number is known yet"
+    },
+    {
+      "pattern": "pumping chambers?",
+      "until": "tlg6",
+      "note": "the hideout's interior is not known yet"
+    },
+    {
+      "pattern": "(?:the|an?) (?:old |abandoned |decommissioned |disused )*pumping stations?",
+      "until": "tlg3",
+      "note": "the station is first named as a candidate in chapter three"
+    },
+    {
+      "pattern": "yellow(?:-ish)?[ -]?(?:tint(?:ed)?|eyes?)",
+      "until": "tlg5",
+      "note": "no one has seen anything unusual about the thief yet"
+    }
+  ],
+  "lockedPlaces": [
+    {
+      "pattern": "pumping station|pelham bay|sectors?\\s*(?:4|four|5|five|6|six)\\b|pumping chambers?|(?:abandoned|old|disused|decommissioned)\\s+(?:municipal\\s+|transit\\s+)?(?:water\\s+)?tunnels?|waterfront\\s+tunnels?",
+      "until": "tlg6",
+      "obstacle": "the records for that site are incomplete or sealed, a gate or hatch is locked and unmapped, a records request goes nowhere, or the lead turns out to be a different site"
+    }
   ]
 }
