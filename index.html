@@ -1638,6 +1638,9 @@ async function loadAdventures(){
       const adv = validateAdventure(await fetchJson('chronicles/' + f), f);
       if(loaded.some(x => x.id === adv.id)) throw new Error(f + ': adventure id "' + adv.id + '" is already used by another file');
       loaded.push(adv);
+      const noClue = adv.chapters.filter(c => !(c.clues || []).length).map(c => c.id);
+      if(noClue.length){ const m = adv.id + ': loaded, but the story funnel is missing a clue or objective in: ' + noClue.join(', '); ADVENTURE_WARNINGS.push(m); console.warn(m); }
+      if(!adv.guide) console.warn(adv.id + ': no "guide" set (defaults to Victor Cross)');
     }catch(e){
       ADVENTURE_WARNINGS.push(e.message);
       console.warn('Adventure skipped:', e.message);
@@ -1897,7 +1900,7 @@ const GEMINI_API_KEY = (window.ULTRAS_CONFIG && window.ULTRAS_CONFIG.geminiApiKe
 /* ---------- Update notice ----------
    APP_VERSION is bumped whenever this file changes. The page re-reads the live copy and, if its version differs
    from the one running, shows a bar with a Reload button. Failures (offline etc.) are silent. */
-const APP_VERSION = '2026-12-02.3';
+const APP_VERSION = '2026-12-02.4';
 const UPDATE_CHECK_MS = 5 * 60 * 1000;
 let updateDismissedFor = null, updateChecking = false;
 function liveIndexUrl(){ return location.href.split('#')[0].split('?')[0]; }
@@ -4677,7 +4680,7 @@ function renderAdventureSelect(){
         </div>
       </div>
       ${STATE.error ? `<div class="error-box">${escapeHtml(STATE.error)}</div>` : ''}
-      ${(AUTH.isAdmin && ADVENTURE_WARNINGS.length) ? `<div class="error-box"><b>Admin notice:</b> some adventure files were skipped.<br>${ADVENTURE_WARNINGS.map(escapeHtml).join('<br>')}</div>` : ''}
+      ${(AUTH.isAdmin && ADVENTURE_WARNINGS.length) ? `<div class="error-box"><b>Admin notice:</b> adventure file problems (skipped files, or a chapter missing its clue/objective).<br>${ADVENTURE_WARNINGS.map(escapeHtml).join('<br>')}</div>` : ''}
       <div class="adv-list">${cards}</div>
       <div style="margin-top:18px;"><button class="secondary" id="btn-back-adv">← Back to ${escapeHtml(hero.alias)}</button></div>
     </div>
