@@ -24,7 +24,7 @@
         "TONE: Low-key urban investigation. The crimes should feel small enough to be overlooked, with the odd precision of the stolen-item lists providing the first hint that something more deliberate is happening."
       ],
       "imagePrompt": "A commercial electrical supply warehouse in Queens after a nighttime break-in, a padlock cut from a service door, shelves with conspicuous gaps where copper cable spools and industrial batteries were stored, a police officer taking notes, grounded cinematic superhero comic-book realism, no text.",
-      "notYet": "The thief is NOT identified and no superhuman element is shown. Do not mention the prison riot or escape, Copperhead, the pumping station, the municipal depot break-in or the security-contractor burglary, and do not reveal what the stolen equipment is for."
+      "notYet": "The thief is NOT identified and no superhuman element is shown. Do not mention the prison riot or escape, Copperhead, the pumping station, the municipal depot break-in or the security-contractor burglary, and do not reveal what the stolen equipment is for. No ORACLE suspect list or dossier, no named location for the thieves' base (no tunnels, waterfront or any site), and no witness remark about unusual eyes or movement: ORACLE only notes that the stolen items form a pattern."
     },
     {
       "id": "tlg2",
@@ -45,7 +45,7 @@
         "TONE: A patient detective story. The pattern is becoming clear, but the actual objective remains hidden."
       ],
       "imagePrompt": "An aging municipal maintenance depot in the Bronx, open equipment lockers and a desk scattered with old utility plans, a city employee pointing out missing keys to a costumed superhero, fluorescent industrial lighting, realistic cinematic comic-book concept art, no text.",
-      "notYet": "The footage is obstructed and must not reveal who the intruder is. Do not mention the prison escape, Copperhead, the contractor burglary or the pumping station as a confirmed target. The utility plans only point at old municipal service corridors."
+      "notYet": "The footage is obstructed and must not reveal who the intruder is. Do not mention the prison escape, Copperhead, the contractor burglary or the pumping station as a confirmed target. The utility plans only point at old municipal service corridors. Do NOT name Pelham Bay, Sectors Four to Six, auxiliary pumping chambers or any specific tunnel or site, even if the player asks exactly where the keys lead: Elena Ruiz and ORACLE can only say the keys open assorted doors at several city sites and that the plans cover old service corridors in general, and the door numbers were never logged. A guided lead to one precise place is for a later chapter."
     },
     {
       "id": "tlg3",
@@ -66,7 +66,7 @@
         "TONE: The investigation tightens. The hero is getting closer, but each answer opens another question."
       ],
       "imagePrompt": "A small security equipment contractor's showroom after a break-in, empty mounting racks where cameras and motion sensors were displayed, a technician examining a damaged alarm panel while a superhero studies the scene, New York industrial district at dusk, cinematic comic-book realism, no text.",
-      "notYet": "The pumping station is only ONE plausible destination among two or three candidates and is not confirmed. The fleeing figure stays unidentified. Do not reveal the prison escape, Copperhead or the watcher, and do not enter the pumping station."
+      "notYet": "The pumping station is only ONE plausible destination among two or three candidates and is not confirmed. The fleeing figure stays unidentified. Do not reveal the prison escape, Copperhead or the watcher, and do not enter the pumping station. Do not hand the hero a Pelham Bay hatch, a Sector number or a path inside the station."
     },
     {
       "id": "tlg4",
@@ -207,5 +207,11 @@
       "imagePrompt": "The aftermath inside an underground municipal pumping station, ORACLE agents in practical dark tactical clothing securing the area while a costumed superhero stands near the quieted machinery, dawn light filtering through an open street-level service entrance, cinematic superhero comic-book realism, no text.",
       "notYet": "This is the aftermath only. Do not start a new fight with Copperhead or open a new case. The story ends here."
     }
+  ],
+  "facts": [
+    "Copperhead (David Lofkis, 31) is the villain behind the thefts. His true look is fixed: a lean man in his early thirties with slicked-back sandy-blond hair, pale blue eyes, a copper-brown two-button suit, light blue shirt, gold-brown woven tie and black leather gloves; calm, polished, sarcastic. He is NEVER a scarred, gravel-voiced or heavily muscled mercenary, never wears a trench coat and never has armored skin. He is a shapeshifter with three forms: a small snake, human, and a giant snake about thirty feet long.",
+    "Before chapter nine Copperhead can never be captured, knocked out for good or killed. If the hero ever meets him early and beats him, he slips away at the last moment through any narrow gap, drain or grate (small snake form), leaving the hero with at most a small clue and no proof of where he went. Until chapter seven nobody, not even ORACLE, can name him as the culprit.",
+    "The hideout is a decommissioned municipal pumping station beneath the older part of the city. Before the chapter that reveals it, nobody (not ORACLE, not witnesses, not city staff, not hired helpers) can name it or give a Pelham Bay hatch, a Sector number or a specific pumping chamber. When the player asks pointed questions, NPCs honestly do not know: records are missing, plans are partial and decades out of date, and ORACLE's analysis only narrows things to broad possibilities.",
+    "ORACLE never produces a suspect list, dossier or named suspect for the thefts before chapter seven. Witnesses never report yellow eyes, odd swaying movement or anything superhuman before chapter three."
   ]
 }

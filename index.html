@@ -537,6 +537,8 @@ const STATE = {
   armorAreas: {},      // extra ranks lost per body area to armor-piercing rounds (head, torso, arms, legs)
   heroDisrupt: 0,      // sonic disruption: 1 dazed, 2 badly dazed, 3 loses the next action
   transformed: false,  // Tungsten Titan: true while in tungsten form
+  chapterRecaps: [],   // [{id,title,text}] what really happened in each finished chapter (canon for later chapters)
+  chapterIntro: null,  // {chapterId,text}: bridge + (possibly adapted) opening shown at the top of the current chapter
   villainsSeen: [],    // 'adventure/chapter/villain' keys whose portrait card has already been shown
   atWorkshop: false,   // true once the story puts the hero in a workshop with tools
   oraclePending: false,// true while an ORACLE rescue narration is being generated after a Health knockout
@@ -1170,6 +1172,15 @@ async function loadEnemies(){
 }
 function normalizeEnemyLabel(name){
   return String(name || '').toLowerCase().replace(/\(.*?\)/g,' ').replace(/["“”]/g,'').replace(/#\s*\d+/g,' ').replace(/\b\d+\b/g,' ').replace(/\s+/g,' ').trim();
+}
+function foeEscapesNow(sheet, chapterId){
+  if(!sheet) return false;
+  const cs = currentAdventureChapters();
+  if(sheet.escapesBeforeChapter){
+    const at = cs.findIndex(c => c.id === sheet.escapesBeforeChapter), now = cs.findIndex(c => c.id === chapterId);
+    return at >= 0 && now >= 0 && now < at;
+  }
+  return !!sheet.escapesBeforeFinal && cs.length > 0 && cs[cs.length-1].id !== chapterId;
 }
 function namedEnemyFor(name){
   const raw = String(name || '').trim().toLowerCase();
@@ -1867,7 +1878,7 @@ const GEMINI_API_KEY = (window.ULTRAS_CONFIG && window.ULTRAS_CONFIG.geminiApiKe
 /* ---------- Update notice ----------
    APP_VERSION is bumped whenever this file changes. The page re-reads the live copy and, if its version differs
    from the one running, shows a bar with a Reload button. Failures (offline etc.) are silent. */
-const APP_VERSION = '2026-12-01.1';
+const APP_VERSION = '2026-12-02.1';
 const UPDATE_CHECK_MS = 5 * 60 * 1000;
 let updateDismissedFor = null, updateChecking = false;
 function liveIndexUrl(){ return location.href.split('#')[0].split('?')[0]; }
@@ -2247,7 +2258,7 @@ function ensureKarmaReview(){
     STATE.karmaReview = result;
     STATE.karmaReviewStatus = 'done';
     pushKarma(hero.id, STATE.adventureId, result, STATE.fullLog);
-    saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], karmaReview: result}).catch(()=>{});
+    saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null, karmaReview: result}).catch(()=>{});
     render();
   }).catch(()=>{
     STATE.karmaReviewStatus = 'error';
@@ -2407,7 +2418,14 @@ function stepsBlockText(mechanics){
 function adventureFactsText(){
   let f = '';
   try{ f = getAdventure(STATE.adventureId).facts || ''; }catch(e){ f = ''; }
-  return f ? `\nFIXED STORY FACTS (always true; never contradict or change them, whatever else was said earlier): ${f}` : '';
+  let out = f ? `\nFIXED STORY FACTS (always true; never contradict or change them, whatever else was said earlier): ${f}` : '';
+  const rc = (STATE.chapterRecaps || []).filter(r => r && r.text);
+  if(rc.length) out += `\nWHAT ALREADY HAPPENED IN EARLIER CHAPTERS (canon: it really happened and the hero remembers it. It overrides the chapter's opening, goals and "not yet" list wherever they conflict. A goal the hero has already achieved counts as done; move on to what is left, and never replay or contradict these events): ${rc.map(r => '[' + r.title + '] ' + r.text).join(' ')}`;
+  return out;
+}
+function openingFor(chapter){
+  const ci = STATE.chapterIntro;
+  return (ci && chapter && ci.chapterId === chapter.id && ci.text) ? ci.text : chapter.opening;
 }
 function chapterEscalationText(chapter, log){
   const list = (chapter && chapter.escalations) || [];
@@ -2452,8 +2470,8 @@ Bio: ${hero.bio}${heroLookText(hero)}`;
       : er.staggered ? 'This foe is staggered and reeling, but force alone CANNOT end him: he recovers and keeps coming. He is only ended by destroying the crystals and the gateway that feed him. Do NOT narrate him as defeated, dead or sealed away, and do not end the story because of this.'
       : (er.knockedOut && er.nonLethal) ? 'This foe is down and out of the fight: narrate them subdued, restrained or disarmed. They are an ordinary human, so NEVER describe a severe injury, blood loss or a killing blow.'
       : er.knockedOut ? 'This foe is now beaten — knocked out/down and out of the fight. Narrate them going down for good this exchange.'
-      : pct <= 0.25 ? 'This foe is badly battered, barely hanging on.'
-      : pct <= 0.5 ? 'This foe has taken real damage and is visibly hurting.'
+      : pct <= 0.25 ? 'This foe is badly battered and barely hanging on, but is STILL ON HIS FEET and fighting. Do NOT narrate him as unconscious, beaten or finished.'
+      : pct <= 0.5 ? 'This foe has taken real damage and is visibly hurting, but is still fighting. Do not narrate him as beaten.'
       : 'This foe is still standing strong.';
     enemyContextLine += `\nEnemy targeted: ${er.name} — ${condition} (never state numbers, just show it in the fiction).`;
     if(er.armorText) enemyContextLine += '\nArmor: ' + er.armorText;
@@ -2494,7 +2512,7 @@ HERO'S CURRENT CONDITION (never state numbers or the word "Health" — reflect t
 
   contents.push({
     role: "model",
-    parts: [{ text: chapter.opening }]
+    parts: [{ text: openingFor(chapter) }]
   });
 
   // Previous turns
@@ -2663,46 +2681,50 @@ THE HERO HAS JUST BEEN OVERWHELMED in the final confrontation of the whole adven
    beats left dangling and gives an explicit, causal reason the hero is now
    wherever the next chapter begins, before the fixed opening text takes over. */
 async function callChapterTransition(hero, completedChapter, nextChapter, log){
-  setBusyStage('Writing the bridge to the next scene…');
+  setBusyStage('Recording what happened and writing the bridge…');
   const heroSheet = `Name: ${hero.name}
 Alias: ${hero.alias}
 Powers: ${hero.powers.map(powerLabel).join(', ')}
 Bio: ${hero.bio}${heroLookText(hero)}`;
 
-  const recentBeats = log.slice(-6).map(e => `${e.who === 'player' ? hero.name : 'GM'}: ${e.text}`).join('\n\n');
+  // The WHOLE chapter as actually played (newest part kept if it is very long), so nothing the player did is missed.
+  let played = log.map(e => `${e.who === 'player' ? hero.name : 'GM'}: ${e.text}`).join('\n\n');
+  if(played.length > 24000) played = '…' + played.slice(-24000);
 
   const systemInstruction = `You are the Game Master for THE ULTRAS, a conversational superhero text-adventure. Stay in the fiction; never mention "AI," "prompt," "instructions," "Health," "chapter," or game mechanics by name.
 
 HERO SHEET:
 ${heroSheet}
 
-THE CHAPTER THAT JUST ENDED ("${completedChapter.title}"), for context (hidden from player — never quote this verbatim):
-${completedChapter.gmInstructions}
+THE CHAPTER THAT JUST ENDED ("${completedChapter.title}"), for context (hidden from player; never quote it): ${completedChapter.gmInstructions}
 
-THE LAST FEW BEATS ACTUALLY NARRATED IN THAT CHAPTER (this is the true, specific state the story is in right now — build forward from exactly this, not from what the chapter's goals ideally would have looked like if fully completed):
-${recentBeats || '(The chapter opened and completed in one beat.)'}
+WHAT ACTUALLY HAPPENED IN THAT CHAPTER (the true story so far; this, not the plan above, is canon):
+${played || '(The chapter opened and completed in one beat.)'}
 
-THE NEXT SCENE THIS STORY MUST ARRIVE AT ("${nextChapter.title}"):
+THE NEXT SCENE THE STORY IS DUE TO ARRIVE AT ("${nextChapter.title}"), exactly as it would be shown to the player:
 ${nextChapter.opening}
 ${adventureFactsText()}
 
-TASK: Write 1-3 short paragraphs of connective narration that bridge the gap between exactly where the last beats above left the hero and the next scene above. This is a transition, not a new chapter turn — do not introduce a new obstacle, fight, or cliffhanger of your own. Ground it in cause and effect: if the last beats left something specific unresolved or mid-fight, briefly and plausibly wrap that up first (a last decisive blow, a forced retreat, being pulled away by a greater emergency, etc.) — never silently pretend it never happened. Then give a clear, in-fiction reason the hero travels, is taken, or arrives at the next scene's location. Do not restate or repeat the next scene's opening lines verbatim; end your bridge just before they'd begin, so it flows naturally into them. Do not end with "[CHAPTER_COMPLETE]" or any other token.`;
-
-  const contents = [
-    { role: 'user', parts: [{ text: 'Write the transition now.' }] }
-  ];
+TASK: Reply with ONE JSON object and nothing else, with these four keys:
+"recap": 3 to 6 plain, factual sentences in past tense recording what really happened in the chapter that just ended: who the hero met (by name), what was learned or revealed, every fight and exactly how it ended, any prisoner, evidence or loose end, and anything left open. No flourishes and no future events.
+"diverged": true if the hero's actions made the next scene's opening inaccurate, for example the hero already learned, found, met or defeated something the opening presents as new, or a loose end the opening ignores; otherwise false.
+"bridge": 1 or 2 short paragraphs of narration to the hero in second person that close out the scene: briefly and plausibly wrap up anything the last beats left dangling (a prisoner handed over, evidence secured, a fight's aftermath) and give a clear in-fiction reason the hero moves on. It must NOT narrate, preview or summarize the next scene's events, discoveries or new threats, must not introduce a new obstacle, fight or cliffhanger, and must end before the next scene begins.
+"opening": if "diverged" is true, a rewritten version of the next scene's opening, in the same style and roughly the same length, speaking to the hero in second person. Keep the next scene's essential hook and finish with a question or prompt for the player. Correct it to match what really happened: never present as new anything the hero already knows or has done, and keep every fixed story fact. If "diverged" is false, use an empty string.`;
 
   const response = await fetchGeminiWithFallback({
     systemInstruction: { parts: [{ text: systemInstruction }] },
-    contents,
-    generationConfig: { temperature: 0.9, topP: 0.95, topK: 40, maxOutputTokens: 400 }
+    contents: [{ role: 'user', parts: [{ text: 'Write the JSON now.' }] }],
+    generationConfig: { temperature: 0.7, topP: 0.95, topK: 40, maxOutputTokens: 1500, responseMimeType: 'application/json' }
   });
 
   if(!response.ok) throw new Error(`Chapter transition connection failed (${response.status} from ${response.usedModel})`);
   const data = await response.json();
-  const text = data.candidates?.[0]?.content?.parts?.map(p=>p.text).join('').trim();
-  if(!text) throw new Error('Chapter transition call returned nothing');
-  return text;
+  const raw = (data.candidates?.[0]?.content?.parts?.map(p=>p.text).join('') || '').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  if(!raw) throw new Error('Chapter transition call returned nothing');
+  let obj;
+  try{ obj = JSON.parse(raw); }catch(e){ throw new Error('Chapter transition returned unreadable JSON'); }
+  const str = v => (typeof v === 'string') ? v.trim() : '';
+  return { recap: str(obj.recap), bridge: str(obj.bridge), opening: str(obj.opening), diverged: obj.diverged === true || obj.diverged === 'true' };
 }
 
 /* ---------- Action classification ----------
@@ -3002,7 +3024,7 @@ function resolveOne(hero, chapter, classification){
     const sheet = namedEnemyFor(enemy.name) || {};
     const atZero = enemy.currentHealth <= 0;
     const chs = currentAdventureChapters();
-    const escapes = atZero && !!sheet.escapesBeforeFinal && chs.length && chs[chs.length-1].id !== chapter.id;
+    const escapes = atZero && foeEscapesNow(sheet, chapter.id);
     enemyResult = {
       name: enemy.name,
       damage: enemyDamage,
@@ -4474,6 +4496,8 @@ function applySavedGame(hero, saved){
   STATE.checkPrompts = Array.isArray(saved.checkPrompts) ? saved.checkPrompts : [];
   STATE.heroStunned = false;
   STATE.armorLost = Number(saved.armorLost) || 0; STATE.armorAreas = (saved.armorAreas && typeof saved.armorAreas === 'object') ? saved.armorAreas : {}; STATE.heroDisrupt = 0; STATE.transformed = !!saved.transformed; STATE.atWorkshop = !!saved.atWorkshop; STATE.villainsSeen = Array.isArray(saved.villainsSeen) ? saved.villainsSeen.slice(0,200) : [];
+  STATE.chapterRecaps = Array.isArray(saved.chapterRecaps) ? saved.chapterRecaps.filter(r => r && r.text) : [];
+  STATE.chapterIntro = (saved.chapterIntro && saved.chapterIntro.text) ? saved.chapterIntro : null;
   STATE.karmaReview = saved.karmaReview || null;
   STATE.karmaReviewStatus = saved.karmaReview ? 'done' : null;
 }
@@ -4593,10 +4617,11 @@ function renderAdventureSelect(){
       STATE.secondWindUsed = false;
       STATE.combat = null; STATE.checkPrompts = []; STATE.heroStunned = false;
       STATE.armorLost = 0; STATE.armorAreas = {}; STATE.heroDisrupt = 0; STATE.transformed = false; STATE.atWorkshop = false; STATE.villainsSeen = [];
+      STATE.chapterRecaps = []; STATE.chapterIntro = null;
       STATE.karmaReview = null;
       STATE.karmaReviewStatus = null;
       STATE.screen='PLAY';
-      await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || []});
+      await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
       render();
     };
   });
@@ -4922,7 +4947,7 @@ function renderPlay(){
         <div class="entry gm">
           ${openingImageHtml}
           <div class="who">Game Master</div>
-          <div class="text">${escapeHtml(chapter.opening)}</div>
+          <div class="text">${escapeHtml(openingFor(chapter))}</div>
         </div>`}
         ${logHtml}
       </div>
@@ -5040,19 +5065,25 @@ async function advanceChapter(){
     STATE.busy = true;
     startBusy('Closing out the chapter…');
     render();
-    let bridge = null;
+    let tr = null;
     try{
-      bridge = await callChapterTransition(hero, completedChapter, nextChapter, outgoingLog);
+      tr = await callChapterTransition(hero, completedChapter, nextChapter, outgoingLog);
     }catch(e){
-      // If the bridge call fails, fall back to the opening alone rather than
-      // blocking the player from continuing.
-      bridge = null;
+      // If the call fails, fall back to a plain recap of the last beats and the original opening.
+      tr = null;
     }
     STATE.busy = false; stopBusy();
-    if(bridge && bridge.trim()){
-      pushFullLog('gm', bridge.trim(), null);
+    let recap = tr && tr.recap;
+    if(!recap){
+      const tail = outgoingLog.slice(-4).map(e => (e.who === 'player' ? hero.name + ' did: ' : '') + String(e.text || '').replace(/\s+/g,' ').slice(0, 400)).join(' ');
+      recap = tail ? 'The last events of the chapter: ' + tail : '';
     }
-    pushFullLog('gm', nextChapter.opening, null);
+    if(recap) (STATE.chapterRecaps = STATE.chapterRecaps || []).push({ id: completedChapter.id, title: completedChapter.title, text: recap });
+    const bridge = (tr && tr.bridge) || '';
+    const openingText = (tr && tr.diverged && tr.opening) ? tr.opening : nextChapter.opening;
+    STATE.chapterIntro = { chapterId: nextChapter.id, text: (bridge ? bridge + '\n\n' : '') + openingText };
+    if(bridge) pushFullLog('gm', bridge, null);
+    pushFullLog('gm', openingText, null);
     const hrs = nextChapter.hoursBefore != null ? nextChapter.hoursBefore : 2;
     const recNote = applyRecovery(hero, hrs * 3600);
     if(recNote){ STATE.log.push({who:'gm', text:recNote, mechanics:null}); pushFullLog('gm', recNote, null); }
@@ -5060,7 +5091,7 @@ async function advanceChapter(){
     if(armNote){ STATE.log.push({who:'gm', text:armNote, mechanics:null}); pushFullLog('gm', armNote, null); }
   }
   try{
-    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || []});
+    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: null, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
   }catch(e){ /* saving is best-effort */ }
   render();
 }
@@ -5303,7 +5334,7 @@ function applyHitAftereffects(mechanics){
     if(after === 'kill' && e.currentHealth > 0){ e.currentHealth = 0; er.currentHealth = 0; er.knockedOut = !sheet.staggerOnly; er.staggered = !!sheet.staggerOnly; }
     if(e.currentHealth <= 0){
       if(sheet.staggerOnly){ e.staggerSkip = true; er.staggered = true; er.knockedOut = false; }
-      else if(sheet.escapesBeforeFinal && STATE.chapterId !== lastCh){ e.status = 'escaped'; er.escaped = true; er.knockedOut = false; }
+      else if(foeEscapesNow(sheet, STATE.chapterId)){ e.status = 'escaped'; er.escaped = true; er.knockedOut = false; }
       else {
         e.status = 'down';
         if(after === 'kill' && !sheet.nonLethal){
@@ -5542,7 +5573,7 @@ function combatBlockText(cr){
 
 COMBAT ROUND ${cr.round} (a round is about six seconds). Narrate the whole round as ONE flowing scene, in exactly this order. These results are FIXED: match them exactly, invent no extra hits, damage, escapes or defeats, and never mention dice, colors, ranks or numbers.
 ${lines}
-After this round the foes still in the fight: ${foeLinesText() || 'none'}.`;
+After this round the foes still in the fight: ${foeLinesText() || 'none'}. Every foe named there is STILL ON HIS FEET and in the fight: never narrate any of them as unconscious, beaten, captured or finished, and do not wrap up the mission, solve the case or reveal what the evidence means inside a combat round.`;
 }
 function woundedBlockText(){
   return (STATE.checkPrompts || []).length ? `\nGRAVELY WOUNDED (alive): ${STATE.checkPrompts.join(', ')}. A Kill result is a serious wound, never a death. Show them down and badly hurt but alive; the hero should be given the chance to check on them. Unless the hero tends to them, a responder or ORACLE will stabilize them later.` : '';
@@ -5671,6 +5702,8 @@ async function submitAction(opts){
     cleaned = cleaned.replace(/\[COMBAT(?::\s*(HERO|FOES))?\]/gi, '').trim();
     const standDown = /\[STAND_DOWN\]/i.test(cleaned);
     cleaned = cleaned.replace(/\[STAND_DOWN\]/gi, '').trim();
+    // The model sometimes imitates the game's own combat note lines; those are written by the game, never by the narrator.
+    cleaned = cleaned.replace(/\s*Combat (?:begins|ends) — [^\n]*/g, '').replace(/\s*Round \d+ — [^\n]*(?:Unhurt|Hurt|Badly hurt|Barely standing|stunned)[^\n]*/g, '').trim();
     let complete = false;
     if(cleaned.includes('[CHAPTER_COMPLETE]')){
       complete = true;
@@ -5748,7 +5781,7 @@ async function submitAction(opts){
       STATE.pendingAdvance = next ? next.id : 'FINISHED';
     }
 
-    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: STATE.pendingAdvance, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || []});
+    await saveGame(hero.id, {adventureId: STATE.adventureId, chapterId: STATE.chapterId, log: STATE.log, fullLog: STATE.fullLog, pendingAdvance: STATE.pendingAdvance, currentHealth: STATE.currentHealth, currentKarma: STATE.currentKarma, enemies: STATE.enemies, secondWindUsed: !!STATE.secondWindUsed, combat: STATE.combat || null, checkPrompts: STATE.checkPrompts || [], armorLost: STATE.armorLost || 0, armorAreas: STATE.armorAreas || {}, transformed: !!STATE.transformed, atWorkshop: !!STATE.atWorkshop, villainsSeen: STATE.villainsSeen || [], chapterRecaps: STATE.chapterRecaps || [], chapterIntro: STATE.chapterIntro || null});
   }catch(e){
     console.warn('Turn failed:', e && e.message);
     if(narrated){
