@@ -1,5 +1,5 @@
 import fs from 'fs';
-const dir='/mnt/user-data/outputs/prof/chronicles/';
+const dir=(process.argv[2]||'chronicles')+'/';
 let bad=0;const err=m=>{console.log('  FAIL',m);bad++};
 for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.json'))){
   const a=JSON.parse(fs.readFileSync(dir+f,'utf8'));console.log(f);

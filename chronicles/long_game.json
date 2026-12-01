@@ -248,7 +248,21 @@
         "TONE: A dramatic identity reveal followed by personal, hard-edged menace. Copperhead should feel like a returning enemy who has spent time planning, not a random monster appearing in a tunnel."
       ],
       "imagePrompt": "Inside a vast abandoned underground pumping station, a lean man in his early thirties with slicked-back sandy-blond hair, wearing a copper-brown suit, light blue shirt, gold-brown tie and black leather gloves, stands calmly on an upper metal catwalk above dark flooded water, rusted pipes and arched drain openings around him, industrial work lights in damp haze, a costumed superhero facing him, tense cinematic superhero comic-book realism, no text.",
-      "notYet": "Copperhead is revealed and speaks here. The full trap, the flooding and the finale are NOT played in this chapter: keep the fight to its opening and do not defeat or capture him. His giant-snake form and the final defeat belong to later chapters."
+      "notYet": "Copperhead is revealed and speaks here. The full trap, the flooding and the finale are NOT played in this chapter: keep the fight to its opening and do not defeat or capture him. His giant-snake form and the final defeat belong to later chapters.",
+      "clues": [
+        {
+          "id": "tlg7_reveal",
+          "title": "Copperhead is revealed as the man behind the thefts, and he explains his grudge.",
+          "text": "Copperhead steps into the light and speaks at length: he is the escaped inmate, he carried out the thefts himself, he watched the investigation from the car, and this is revenge for his capture. The hero hears him out.",
+          "crossHint": "Copperhead is speaking from the far catwalk; suggest listening and answering him."
+        },
+        {
+          "id": "tlg7_trap",
+          "title": "Copperhead springs the ambush and triggers the station's defenses.",
+          "text": "The chapter's objective is met when Copperhead triggers the station's defenses and the fight begins. The fight itself is not resolved here.",
+          "crossHint": "he is stalling for a reason; suggest keeping him talking while watching the doors and the pumps."
+        }
+      ]
     },
     {
       "id": "tlg8",
@@ -267,7 +281,21 @@
         "TONE: A tactical action sequence in a hostile environment. The hero should feel the pressure of the ambush while gaining opportunities to outthink the person who built it."
       ],
       "imagePrompt": "A dramatic underground pumping station battle, industrial pumps surging and water rushing beneath narrow metal catwalks, emergency lights and work lamps cutting through mist, a superhero navigating the dangerous machinery while a huge copper-brown and tan banded snake with amber eyes coils through the flooded channels, cinematic comic-book action, no text.",
-      "notYet": "The hero survives the trap and starts turning the environment. Do not let Copperhead be defeated, captured or surrender here, and do not resolve his fate or hand him to ORACLE. The final chamber showdown is next chapter."
+      "notYet": "The hero survives the trap and starts turning the environment. Do not let Copperhead be defeated, captured or surrender here, and do not resolve his fate or hand him to ORACLE. The final chamber showdown is next chapter.",
+      "clues": [
+        {
+          "id": "tlg8_survive",
+          "title": "The hero survives the first wave of the trap.",
+          "text": "The hero endures the initial trap (rising water, locked doors, cameras, lights) without being put out of the fight.",
+          "crossHint": "the trap is the first test; suggest finding cover and reading what the room is doing."
+        },
+        {
+          "id": "tlg8_disrupt",
+          "title": "The hero disrupts a major part of the trap and forces Copperhead into direct combat.",
+          "text": "The hero disables or turns a major system (the cameras, a pump, the door locks, the catwalk, the lighting) and Copperhead has to fight directly.",
+          "crossHint": "the stolen equipment runs the trap; suggest finding one control or route and breaking it."
+        }
+      ]
     },
     {
       "id": "tlg9",
@@ -286,7 +314,21 @@
         "TONE: A dangerous, personal climax. Copperhead is fighting for revenge, and the hero is fighting to end a threat that has been carefully building since the escape."
       ],
       "imagePrompt": "A climactic superhero battle in the largest chamber of an abandoned underground pumping station, a giant copper-brown and tan banded snake with amber eyes coiled around heavy industrial pipes and rising above a narrow catwalk, a lone hero facing it amid splashing water, sparks, and dramatic work lights, cinematic high-detail comic-book art, no text.",
-      "notYet": "Resolve the fight with Copperhead here. Do not stage the aftermath: ORACLE custody, medical treatment, Victor Cross's debrief and the handling of evidence belong to the next chapter."
+      "notYet": "Resolve the fight with Copperhead here. Do not stage the aftermath: ORACLE custody, medical treatment, Victor Cross's debrief and the handling of evidence belong to the next chapter.",
+      "clues": [
+        {
+          "id": "tlg9_beaten",
+          "title": "Copperhead is defeated, captured or driven off.",
+          "text": "The hero defeats Copperhead, forces his surrender or drives him into a clear retreat (see his escape rule in the facts).",
+          "crossHint": "this is the final fight; suggest using the chamber's machinery and his overconfidence."
+        },
+        {
+          "id": "tlg9_hazards",
+          "title": "The station's immediate hazards are contained.",
+          "text": "The hero shuts down or contains the remaining floods, live cabling and unstable catwalks so the station is safe.",
+          "crossHint": "the chamber is still dangerous; suggest dealing with the water and cables once Copperhead is down."
+        }
+      ]
     },
     {
       "id": "tlg10",
@@ -307,7 +349,27 @@
         "TONE: A grounded, satisfying conclusion with consequences. The hero has survived a carefully prepared personal vendetta and brought a dangerous returning enemy to account."
       ],
       "imagePrompt": "The aftermath inside an underground municipal pumping station, ORACLE agents in practical dark tactical clothing securing the area while a costumed superhero stands near the quieted machinery, dawn light filtering through an open street-level service entrance, cinematic superhero comic-book realism, no text.",
-      "notYet": "This is the aftermath only. Do not start a new fight with Copperhead or open a new case. The story ends here."
+      "notYet": "This is the aftermath only. Do not start a new fight with Copperhead or open a new case. The story ends here.",
+      "clues": [
+        {
+          "id": "tlg10_custody",
+          "title": "Copperhead's fate is settled: custody or escape, as the fight left it.",
+          "text": "ORACLE takes Copperhead into custody, or his escape is acknowledged as a consequence of the fight.",
+          "crossHint": "ORACLE is on the way; suggest handing Copperhead over or reporting what happened."
+        },
+        {
+          "id": "tlg10_evidence",
+          "title": "The stolen equipment, plans and surveillance system are handed over as evidence.",
+          "text": "The hero secures and hands over the stolen equipment, utility plans and surveillance gear to ORACLE.",
+          "crossHint": "the trap is also the evidence; suggest gathering what he left behind for ORACLE."
+        },
+        {
+          "id": "tlg10_debrief",
+          "title": "Victor Cross debriefs the hero and the story closes.",
+          "text": "Cross debriefs the hero and the story ends on a quiet beat.",
+          "crossHint": "finish with Cross's debrief; suggest reporting in."
+        }
+      ]
     }
   ],
   "facts": [
@@ -349,5 +411,6 @@
       "until": "tlg6",
       "obstacle": "the records for that site are incomplete or sealed, a gate or hatch is locked and unmapped, a records request goes nowhere, or the lead turns out to be a different site"
     }
-  ]
+  ],
+  "guide": "Victor Cross"
 }
